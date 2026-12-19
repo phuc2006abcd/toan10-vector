@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Toán 10 – Chương IV: Vectơ (200 câu trắc nghiệm)</title>
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F4',
+            card: '#FFFFFF',
+            borderWarm: '#E6E0D6',
+            ink: '#2B2926',
+            inkSoft: '#6E685F',
+            slateAccent: '#3A5A72',
+            slateSoft: '#EEF3F7',
+            sage: '#3B7A57',
+            sageBg: '#EEF6F1',
+            terra: '#B8553A',
+            terraBg: '#FDF3EF',
+            honey: '#C58B2A',
+            honeyBg: '#FEF9EC',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX for crisp Vietnamese math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #2B2926;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B9B0A2;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-slateSoft selection:text-slateAccent">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-card/95 backdrop-blur border-b border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Mobile Drawer Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Mở danh sách câu hỏi"
+          class="lg:hidden p-2.5 rounded-xl border border-borderWarm bg-paper text-ink hover:bg-slateSoft transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-slateAccent text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          $\vec{v}$
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-ink truncate">Toán 10 · Chương IV: Vectơ</h1>
+          <p class="text-xs text-inkSoft hidden sm:block">200 câu trắc nghiệm từ Dễ đến Khó · Chương trình GDPT 2018</p>
+        </div>
+      </div>
+
+      <!-- Progress & Streak Summary -->
+      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+        <div class="hidden md:flex items-center gap-2 bg-paper border border-borderWarm px-3 py-1.5 rounded-xl">
+          <span class="text-xs text-inkSoft">Tiến độ:</span>
+          <div class="w-24 h-2 bg-borderWarm rounded-full overflow-hidden">
+            <div id="topProgressBar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="topProgressText" class="text-xs font-semibold text-ink">0/200</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-honeyBg border border-honey/25 text-honey px-2.5 py-1.5 rounded-xl text-xs font-semibold" title="Chuỗi câu trả lời đúng liên tiếp">
+          <span>🔥</span>
+          <span id="streakText">0</span>
+        </div>
+
+        <button id="resetAllBtn" type="button"
+          class="text-xs font-medium text-inkSoft hover:text-terra px-2.5 py-1.5 rounded-xl border border-transparent hover:border-terra/25 hover:bg-terraBg transition">
+          Đặt lại
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex gap-6 relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-ink/30 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar: 200-Question Navigator -->
+    <aside id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-50 w-80 max-w-[88vw] lg:w-80 bg-card lg:bg-transparent border-r lg:border-r-0 border-borderWarm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col lg:h-[calc(100vh-6.5rem)] lg:sticky lg:top-20">
+      <div class="bg-card lg:border border-borderWarm lg:rounded-2xl shadow-sm flex flex-col h-full overflow-hidden">
+        <!-- Sidebar Header -->
+        <div class="p-4 border-b border-borderWarm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-ink">Danh sách 200 câu</h2>
+            <p id="filterCountText" class="text-xs text-inkSoft mt-0.5">Hiển thị 200 câu hỏi</p>
+          </div>
+          <button id="closeSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl text-inkSoft hover:bg-paper">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="p-3.5 border-b border-borderWarm space-y-2.5 bg-paper/60">
+          <!-- Quick Jump -->
+          <div class="flex gap-2">
+            <input id="jumpInput" type="number" min="1" max="200" placeholder="Nhảy tới câu (1–200)..."
+              class="w-full px-3 py-2 text-xs bg-card border border-borderWarm rounded-xl focus:outline-none focus:border-slateAccent" />
+            <button id="jumpBtn" type="button"
+              class="px-3 py-2 text-xs font-semibold bg-slateAccent text-white rounded-xl hover:opacity-90 transition shrink-0">
+              Đi
+            </button>
+          </div>
+
+          <!-- Level Filter -->
+          <div class="grid grid-cols-5 gap-1">
+            <button data-level="all" class="level-filter-btn px-1.5 py-1.5 text-[11px] font-semibold rounded-lg border transition bg-slateAccent text-white border-slateAccent">Tất cả</button>
+            <button data-level="1" class="level-filter-btn px-1.5 py-1.5 text-[11px] font-medium rounded-lg border border-borderWarm bg-card text-inkSoft hover:text-ink transition">Dễ</button>
+            <button data-level="2" class="level-filter-btn px-1.5 py-1.5 text-[11px] font-medium rounded-lg border border-borderWarm bg-card text-inkSoft hover:text-ink transition">TB</button>
+            <button data-level="3" class="level-filter-btn px-1.5 py-1.5 text-[11px] font-medium rounded-lg border border-borderWarm bg-card text-inkSoft hover:text-ink transition">Khá</button>
+            <button data-level="4" class="level-filter-btn px-1.5 py-1.5 text-[11px] font-medium rounded-lg border border-borderWarm bg-card text-inkSoft hover:text-ink transition">Khó</button>
+          </div>
+
+          <!-- Topic & Status Selects -->
+          <div class="grid grid-cols-2 gap-2">
+            <select id="topicFilter" class="px-2.5 py-1.5 text-xs bg-card border border-borderWarm rounded-xl text-ink focus:outline-none focus:border-slateAccent">
+              <option value="all">Mọi chủ đề</option>
+              <option value="Khái niệm & Phép toán">Khái niệm & Phép toán</option>
+              <option value="Hệ trục tọa độ">Hệ trục tọa độ</option>
+              <option value="Tích vô hướng">Tích vô hướng</option>
+              <option value="Ứng dụng & Cực trị">Ứng dụng & Cực trị</option>
+            </select>
+            <select id="statusFilter" class="px-2.5 py-1.5 text-xs bg-card border border-borderWarm rounded-xl text-ink focus:outline-none focus:border-slateAccent">
+              <option value="all">Mọi trạng thái</option>
+              <option value="unsolved">Chưa vượt qua</option>
+              <option value="solved">Đã vượt qua</option>
+              <option value="bookmarked">Đã đánh dấu</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Question Grid (1-200) -->
+        <div id="questionGrid" class="flex-1 overflow-y-auto p-3.5 grid grid-cols-5 gap-1.5 content-start">
+          <!-- Buttons rendered by JS -->
+        </div>
+
+        <!-- Legend -->
+        <div class="p-3 border-t border-borderWarm bg-paper/60 flex items-center justify-between text-[11px] text-inkSoft">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sage inline-block"></span> Đã đúng</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-terra/70 inline-block"></span> Đang thử</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-honey inline-block"></span> Đánh dấu</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+      <!-- Question Card -->
+      <section class="bg-card border border-borderWarm rounded-2xl shadow-sm p-5 sm:p-7">
+        <!-- Meta Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borderWarm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qNumberBadge" class="px-3 py-1 rounded-xl bg-slateSoft text-slateAccent text-xs font-bold">Câu 1 / 200</span>
+            <span id="qLevelBadge" class="px-2.5 py-1 rounded-xl text-xs font-semibold">Mức 1 · Dễ</span>
+            <span id="qTopicBadge" class="px-2.5 py-1 rounded-xl bg-paper border border-borderWarm text-inkSoft text-xs font-medium">Khái niệm & Phép toán</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="qAttemptsBadge" class="text-xs text-inkSoft hidden sm:inline"></span>
+            <button id="bookmarkBtn" type="button"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-borderWarm text-xs font-medium text-inkSoft hover:bg-honeyBg hover:text-honey hover:border-honey/30 transition">
+              <svg id="bookmarkIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+              </svg>
+              <span id="bookmarkLabel">Đánh dấu</span>
+            </button>
+            <button id="retryBtn" type="button" title="Làm lại câu này từ đầu"
+              class="px-3 py-1.5 rounded-xl border border-borderWarm text-xs font-medium text-inkSoft hover:bg-paper hover:text-ink transition">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Stem -->
+        <div class="mt-5">
+          <div id="questionPrompt" class="text-base sm:text-lg font-medium leading-relaxed text-ink">
+            <!-- Rendered with KaTeX -->
+          </div>
+          <!-- Optional Minimalist SVG Diagram -->
+          <div id="questionDiagram" class="mt-4 hidden justify-center"></div>
+        </div>
+
+        <!-- 4 Options -->
+        <div id="optionsContainer" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Option buttons rendered by JS -->
+        </div>
+
+        <!-- Feedback Box (Warm Error Analysis OR Unlocked Solution) -->
+        <div id="feedbackArea" class="mt-6 hidden fade-in"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="mt-7 pt-4 border-t border-borderWarm flex items-center justify-between gap-3">
+          <button id="prevBtn" type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-borderWarm bg-paper text-sm font-medium text-ink hover:bg-slateSoft hover:border-slateAccent/30 disabled:opacity-40 disabled:pointer-events-none transition">
+            <span>←</span>
+            <span>Câu trước</span>
+          </button>
+
+          <p class="text-[11px] text-inkSoft hidden md:block">
+            Phím tắt: <kbd class="px-1.5 py-0.5 bg-paper border border-borderWarm rounded">A</kbd>–<kbd class="px-1.5 py-0.5 bg-paper border border-borderWarm rounded">D</kbd> chọn đáp án · <kbd class="px-1.5 py-0.5 bg-paper border border-borderWarm rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-paper border border-borderWarm rounded">→</kbd> chuyển câu
+          </p>
+
+          <button id="nextBtn" type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slateAccent text-white text-sm font-medium hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none transition shadow-sm">
+            <span>Câu tiếp theo</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-[2px] p-4">
+    <div class="bg-card border border-borderWarm rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+      <h3 class="text-base font-bold text-ink">Đặt lại toàn bộ tiến độ?</h3>
+      <p class="text-sm text-inkSoft mt-2 leading-relaxed">
+        Mọi câu đã hoàn thành, số lần thử và các câu bạn đã đánh dấu sẽ được đưa về trạng thái ban đầu. Bạn có chắc muốn bắt đầu lại từ đầu không?
+      </p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="cancelResetBtn" type="button"
+          class="px-4 py-2 rounded-xl border border-borderWarm text-sm font-medium text-ink hover:bg-paper transition">
+          Giữ nguyên
+        </button>
+        <button id="confirmResetBtn" type="button"
+          class="px-4 py-2 rounded-xl bg-terra text-white text-sm font-medium hover:opacity-90 transition">
+          Đặt lại ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. DETERMINISTIC PRNG & MATH FORMATTING UTILITIES
+    // =========================================================================
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(rng, min, max) {
+      return Math.floor(rng() * (max - min + 1)) + min;
+    }
+
+    function randNonZero(rng, min, max) {
+      let v = 0;
+      while (v === 0) v = randInt(rng, min, max);
+      return v;
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a);
+      b = Math.abs(b);
+      while (b) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a || 1;
+    }
+
+    // Format simplified fraction in LaTeX
+    function fmtFrac(num, den) {
+      if (den === 0) return '0';
+      if (num === 0) return '0';
+      const sign = (num * den < 0) ? '-' : '';
+      const an = Math.abs(num);
+      const ad = Math.abs(den);
+      const g = gcd(an, ad);
+      const rn = an / g;
+      const rd = ad / g;
+      if (rd === 1) return `${sign}${rn}`;
+      return `${sign}\\dfrac{${rn}}{${rd}}`;
+    }
+
+    // Simplify sqrt(n) into a\sqrt{b}
+    function fmtSqrt(n) {
+      if (n <= 0) return '0';
+      let out = 1;
+      let rem = n;
+      for (let i = 2; i * i <= rem; i++) {
+        while (rem % (i * i) === 0) {
+          out *= i;
+          rem /= i * i;
+        }
+      }
+      if (rem === 1) return `${out}`;
+      if (out === 1) return `\\sqrt{${rem}}`;
+      return `${out}\\sqrt{${rem}}`;
+    }
+
+    function fmtVec(x, y) {
+      return `(${x};\\,${y})`;
+    }
+
+    function fmtPt(name, x, y) {
+      return `${name}(${x};\\,${y})`;
+    }
+
+    function fmtLinear(a, b, v1 = '\\vec{u}', v2 = '\\vec{v}') {
+      const parts = [];
+      if (a !== 0) {
+        if (a === 1) parts.push(v1);
+        else if (a === -1) parts.push(`-${v1}`);
+        else parts.push(`${a}${v1}`);
+      }
+      if (b !== 0) {
+        if (parts.length === 0) {
+          if (b === 1) parts.push(v2);
+          else if (b === -1) parts.push(`-${v2}`);
+          else parts.push(`${b}${v2}`);
+        } else {
+          if (b === 1) parts.push(`+ ${v2}`);
+          else if (b === -1) parts.push(`- ${v2}`);
+          else if (b > 0) parts.push(`+ ${b}${v2}`);
+          else parts.push(`- ${Math.abs(b)}${v2}`);
+        }
+      }
+      return parts.length ? parts.join(' ') : '\\vec{0}';
+    }
+
+    // Build a question with deterministic option shuffling & strict uniqueness check
+    function buildQuestion(id, level, topic, prompt, correctText, distractors, solution, diagram = null) {
+      // Ensure 3 distinct distractors different from correctText
+      const used = new Set([correctText]);
+      const cleanDistractors = [];
+      for (const d of distractors) {
+        if (!used.has(d.text)) {
+          used.add(d.text);
+          cleanDistractors.push(d);
+        }
+      }
+      // Fallback safety if any collision ever occurred
+      let fallbackIdx = 1;
+      while (cleanDistractors.length < 3) {
+        const candidate = `$${fallbackIdx * 7 + id}$`;
+        if (!used.has(candidate)) {
+          used.add(candidate);
+          cleanDistractors.push({
+            text: candidate,
+            whyWrong: 'Kết quả này chưa khớp với phép biến đổi toán học của bài toán. Bạn hãy kiểm tra lại từng bước tính toán nhé.'
+          });
+        }
+        fallbackIdx++;
+      }
+
+      const items = [
+        { text: correctText, isCorrect: true, whyWrong: '' },
+        ...cleanDistractors.slice(0, 3).map(d => ({ text: d.text, isCorrect: false, whyWrong: d.whyWrong }))
+      ];
+
+      // Deterministic Fisher-Yates shuffle based on question id
+      const rng = createRng(id * 9973 + 1337);
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+
+      const correctIndex = items.findIndex(it => it.isCorrect);
+      return {
+        id,
+        level,
+        topic,
+        prompt,
+        options: items.map(it => it.text),
+        whyWrong: items.map(it => it.whyWrong),
+        correctIndex,
+        solution,
+        diagram
+      };
+    }
+
+    // =========================================================================
+    // 2. MINIMALIST SVG DIAGRAM RENDERER
+    // =========================================================================
+    function renderDiagramSVG(diagram) {
+      if (!diagram) return '';
+      if (diagram.type === 'parallelogram') {
+        return `
+          <svg viewBox="0 0 260 120" class="w-60 h-28 text-ink" aria-label="Hình bình hành ABCD">
+            <polygon points="50,95 190,95 225,28 85,28" fill="#FAF8F4" stroke="#3A5A72" stroke-width="2" />
+            <line x1="50" y1="95" x2="225" y2="28" stroke="#C58B2A" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="190" y1="95" x2="85" y2="28" stroke="#C58B2A" stroke-width="1.5" stroke-dasharray="4 3" />
+            <circle cx="137.5" cy="61.5" r="3" fill="#3A5A72" />
+            <text x="36" y="103" font-size="13" font-weight="600" fill="#2B2926">A</text>
+            <text x="195" y="103" font-size="13" font-weight="600" fill="#2B2926">B</text>
+            <text x="230" y="28" font-size="13" font-weight="600" fill="#2B2926">C</text>
+            <text x="70" y="28" font-size="13" font-weight="600" fill="#2B2926">D</text>
+            <text x="134" y="52" font-size="12" font-weight="600" fill="#3A5A72">O</text>
+          </svg>`;
+      }
+      if (diagram.type === 'triangle_centroid') {
+        return `
+          <svg viewBox="0 0 240 130" class="w-56 h-32 text-ink" aria-label="Tam giác ABC có trọng tâm G">
+            <polygon points="120,18 38,110 202,110" fill="#FAF8F4" stroke="#3A5A72" stroke-width="2" />
+            <line x1="120" y1="18" x2="120" y2="110" stroke="#B8553A" stroke-width="1.4" stroke-dasharray="4 3" />
+            <circle cx="120" cy="79" r="3.5" fill="#3B7A57" />
+            <circle cx="120" cy="110" r="2.8" fill="#3A5A72" />
+            <text x="115" y="13" font-size="13" font-weight="600" fill="#2B2926">A</text>
+            <text x="24" y="116" font-size="13" font-weight="600" fill="#2B2926">B</text>
+            <text x="206" y="116" font-size="13" font-weight="600" fill="#2B2926">C</text>
+            <text x="127" y="82" font-size="12" font-weight="600" fill="#3B7A57">G</text>
+            <text x="115" y="125" font-size="12" font-weight="600" fill="#3A5A72">M</text>
+          </svg>`;
+      }
+      if (diagram.type === 'right_triangle') {
+        return `
+          <svg viewBox="0 0 220 125" class="w-52 h-28" aria-label="Tam giác vuông ABC tại A">
+            <polygon points="45,20 45,105 185,105" fill="#FAF8F4" stroke="#3A5A72" stroke-width="2" />
+            <polyline points="45,92 58,92 58,105" fill="none" stroke="#3A5A72" stroke-width="1.5" />
+            <text x="30" y="110" font-size="13" font-weight="600" fill="#2B2926">A</text>
+            <text x="32" y="20" font-size="13" font-weight="600" fill="#2B2926">B</text>
+            <text x="190" y="110" font-size="13" font-weight="600" fill="#2B2926">C</text>
+          </svg>`;
+      }
+      if (diagram.type === 'hexagon') {
+        return `
+          <svg viewBox="0 0 220 135" class="w-52 h-32" aria-label="Lục giác đều ABCDEF tâm O">
+            <polygon points="155,67 132,27 88,27 65,67 88,107 132,107" fill="#FAF8F4" stroke="#3A5A72" stroke-width="2" />
+            <line x1="65" y1="67" x2="155" y2="67" stroke="#C58B2A" stroke-width="1.2" stroke-dasharray="3 3" />
+            <line x1="88" y1="27" x2="132" y2="107" stroke="#C58B2A" stroke-width="1.2" stroke-dasharray="3 3" />
+            <line x1="132" y1="27" x2="88" y2="107" stroke="#C58B2A" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="110" cy="67" r="3" fill="#3B7A57" />
+            <text x="160" y="71" font-size="12" font-weight="600" fill="#2B2926">A</text>
+            <text x="134" y="22" font-size="12" font-weight="600" fill="#2B2926">B</text>
+            <text x="76" y="22" font-size="12" font-weight="600" fill="#2B2926">C</text>
+            <text x="51" y="71" font-size="12" font-weight="600" fill="#2B2926">D</text>
+            <text x="76" y="121" font-size="12" font-weight="600" fill="#2B2926">E</text>
+            <text x="134" y="121" font-size="12" font-weight="600" fill="#2B2926">F</text>
+            <text x="106" y="59" font-size="11" font-weight="600" fill="#3B7A57">O</text>
+          </svg>`;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // 3. GENERATE ALL 200 QUESTIONS (STRICTLY ORDERED EASY -> HARD)
+    // =========================================================================
+    function generateAll200Questions() {
+      const Q = [];
+      let id = 1;
+      const add = (level, topic, prompt, correct, distractors, solution, diagram = null) => {
+        Q.push(buildQuestion(id++, level, topic, prompt, correct, distractors, solution, diagram));
+      };
+
+      // -----------------------------------------------------------------------
+      // LEVEL 1: DỄ / NHẬN BIẾT (CÂU 1 – 50)
+      // -----------------------------------------------------------------------
+
+      // 1-15: Hand-crafted foundational theory & plane geometry
+      add(1, 'Khái niệm & Phép toán',
+        'Trong các khẳng định sau, khẳng định nào đúng về định nghĩa vectơ?',
+        'Vectơ là một đoạn thẳng có hướng.',
+        [
+          { text: 'Vectơ là một đường thẳng có hướng.', whyWrong: 'Bạn đang nhầm giữa "đoạn thẳng" và "đường thẳng" đấy! Đường thẳng kéo dài vô tận nên không có độ dài, còn vectơ phải có điểm đầu, điểm cuối và độ dài xác định.' },
+          { text: 'Vectơ là một đoạn thẳng bất kỳ trong mặt phẳng.', whyWrong: 'Đoạn thẳng thông thường chưa phân biệt điểm đầu và điểm cuối. Vectơ bắt buộc phải có hướng đi từ điểm đầu đến điểm cuối.' },
+          { text: 'Vectơ là một tia có gốc cố định.', whyWrong: 'Tia có gốc cố định nhưng kéo dài vô hạn về một phía, không có điểm cuối nên không phải là vectơ.' }
+        ],
+        'Theo định nghĩa trong SGK Toán 10 (GDPT 2018), **vectơ là một đoạn thẳng có hướng**, nghĩa là đã chỉ ra điểm đầu và điểm cuối.'
+      );
+
+      add(2, 'Khái niệm & Phép toán',
+        'Hai vectơ được gọi là cùng phương nếu giá của chúng có tính chất nào sau đây?',
+        'Song song hoặc trùng nhau.',
+        [
+          { text: 'Chỉ cần cắt nhau tại một điểm.', whyWrong: 'Nếu giá của hai vectơ cắt nhau thì chúng có phương khác nhau, tức là không cùng phương bạn nhé.' },
+          { text: 'Vuông góc với nhau.', whyWrong: 'Hai đường thẳng vuông góc tạo với nhau góc $90^\\circ$, đó là hai vectơ vuông góc chứ không phải cùng phương.' },
+          { text: 'Bắt buộc phải song song và không được trùng nhau.', whyWrong: 'Bạn bị thiếu mất một trường hợp quan trọng rồi! Hai vectơ nằm trên cùng một đường thẳng (giá trùng nhau) vẫn là hai vectơ cùng phương.' }
+        ],
+        'Hai vectơ được gọi là **cùng phương** nếu giá của chúng **song song hoặc trùng nhau**.'
+      );
+
+      add(3, 'Khái niệm & Phép toán',
+        'Hai vectơ bằng nhau khi và chỉ khi chúng thỏa mãn điều kiện nào?',
+        'Cùng hướng và có cùng độ dài.',
+        [
+          { text: 'Cùng phương và có cùng độ dài.', whyWrong: 'Cẩn thận nhé! Hai vectơ cùng phương và cùng độ dài vẫn có thể ngược hướng nhau (khi đó chúng là hai vectơ đối nhau, không bằng nhau).' },
+          { text: 'Cùng hướng và có chung điểm đầu.', whyWrong: 'Hai vectơ bằng nhau không nhất thiết phải chung điểm đầu; chỉ cần cùng hướng và cùng độ dài là đủ.' },
+          { text: 'Có cùng độ dài và giá song song.', whyWrong: 'Giá song song chỉ đảm bảo cùng phương (có thể ngược hướng), hơn nữa hai vectơ bằng nhau còn có thể có giá trùng nhau.' }
+        ],
+        'Hai vectơ $\\vec{a}$ và $\\vec{b}$ bằng nhau ($\\vec{a} = \\vec{b}$) khi và chỉ khi chúng **cùng hướng** và **cùng độ dài** ($|\\vec{a}| = |\\vec{b}|$).'
+      );
+
+      add(4, 'Khái niệm & Phép toán',
+        'Cho ba điểm phân biệt $A, B, C$. Số các vectơ khác $\\vec{0}$ có điểm đầu và điểm cuối là các điểm trong ba điểm đã cho là:',
+        '$6$',
+        [
+          { text: '$3$', whyWrong: 'Bạn đang đếm số đoạn thẳng ($AB, BC, CA$) rồi! Với mỗi đoạn thẳng, ta tạo được 2 vectơ ngược hướng nhau (ví dụ $\\overrightarrow{AB}$ và $\\overrightarrow{BA}$).' },
+          { text: '$9$', whyWrong: 'Bạn đã tính cả 3 vectơ-không ($\\overrightarrow{AA}, \\overrightarrow{BB}, \\overrightarrow{CC}$). Đề bài yêu cầu đếm các vectơ **khác $\\vec{0}$** nhé!' },
+          { text: '$4$', whyWrong: 'Hãy liệt kê cẩn thận từng cặp điểm: từ mỗi điểm trong 3 điểm, ta nối được tới 2 điểm còn lại nên có $3 \\times 2 = 6$ vectơ.' }
+        ],
+        'Các vectơ khác $\\vec{0}$ tạo từ 3 điểm phân biệt $A, B, C$ là: $\\overrightarrow{AB}, \\overrightarrow{BA}, \\overrightarrow{AC}, \\overrightarrow{CA}, \\overrightarrow{BC}, \\overrightarrow{CB}$. Tổng cộng có **$6$** vectơ.'
+      );
+
+      add(5, 'Khái niệm & Phép toán',
+        'Cho hình bình hành $ABCD$ có tâm $O$. Khẳng định nào sau đây là **đúng**?',
+        '$\\overrightarrow{AB} = \\overrightarrow{DC}$',
+        [
+          { text: '$\\overrightarrow{AB} = \\overrightarrow{CD}$', whyWrong: 'Chú ý chiều mũi tên nhé! Trên hình bình hành $ABCD$, $\\overrightarrow{AB}$ và $\\overrightarrow{CD}$ ngược hướng nhau nên chúng đối nhau ($\\overrightarrow{AB} = -\\overrightarrow{CD}$), không bằng nhau.' },
+          { text: '$\\overrightarrow{OA} = \\overrightarrow{OC}$', whyWrong: '$O$ là trung điểm $AC$ nên $\\overrightarrow{OA}$ và $\\overrightarrow{OC}$ ngược hướng nhau. Phải là $\\overrightarrow{OA} = \\overrightarrow{CO}$ mới đúng.' },
+          { text: '$\\overrightarrow{AD} = \\overrightarrow{CB}$', whyWrong: '$\\overrightarrow{AD}$ đi từ $A$ đến $D$, còn $\\overrightarrow{CB}$ đi từ $C$ đến $B$ — hai hướng này ngược nhau hoàn toàn.' }
+        ],
+        'Trong hình bình hành $ABCD$, hai cạnh đối $AB$ và $DC$ song song, bằng nhau và hướng từ $A \\to B$ trùng với hướng từ $D \\to C$. Do đó $\\overrightarrow{AB} = \\overrightarrow{DC}$.',
+        { type: 'parallelogram' }
+      );
+
+      add(6, 'Khái niệm & Phép toán',
+        'Theo quy tắc ba điểm, với ba điểm $A, B, C$ bất kỳ ta luôn có:',
+        '$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$',
+        [
+          { text: '$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$', whyWrong: 'Bạn đang nhầm quy tắc cộng với quy tắc hiệu rồi! Hiệu $\\overrightarrow{AC} - \\overrightarrow{AB}$ mới bằng $\\overrightarrow{BC}$.' },
+          { text: '$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}$', whyWrong: 'Hãy kiểm tra lại điểm đầu và điểm cuối: đi từ $A \\to B$ rồi từ $B \\to C$ thì kết quả phải đi từ $A \\to C$ ($\\overrightarrow{AC}$), không phải $\\overrightarrow{CA}$.' },
+          { text: '$\\overrightarrow{BA} + \\overrightarrow{BC} = \\overrightarrow{AC}$', whyWrong: 'Để áp dụng quy tắc ba điểm nối đuôi, điểm cuối của vectơ thứ nhất phải trùng với điểm đầu của vectơ thứ hai.' }
+        ],
+        'Quy tắc ba điểm (quy tắc nối đuôi): với mọi điểm $A, B, C$, ta có $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.'
+      );
+
+      add(7, 'Khái niệm & Phép toán',
+        'Với ba điểm $O, A, B$ bất kỳ, hiệu hai vectơ $\\overrightarrow{OB} - \\overrightarrow{OA}$ bằng:',
+        '$\\overrightarrow{AB}$',
+        [
+          { text: '$\\overrightarrow{BA}$', whyWrong: 'Đây là lỗi đảo thứ tự cực kỳ hay gặp khi dùng quy tắc hiệu! Mẹo nhớ: $\\overrightarrow{OB} - \\overrightarrow{OA}$ lấy điểm sau ($A$) làm gốc, điểm trước ($B$) làm ngọn nên ra $\\overrightarrow{AB}$.' },
+          { text: '$\\overrightarrow{OA} + \\overrightarrow{OB}$', whyWrong: 'Đây là tổng hai vectơ chung gốc, hoàn toàn khác với hiệu hai vectơ.' },
+          { text: '$\\overrightarrow{AB} + \\overrightarrow{BA}$', whyWrong: '$\\overrightarrow{AB} + \\overrightarrow{BA} = \\vec{0}$, chỉ đúng nếu $A$ trùng $B$ thôi nhé.' }
+        ],
+        'Theo quy tắc hiệu: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{OB} + \\overrightarrow{AO} = \\overrightarrow{AO} + \\overrightarrow{OB} = \\overrightarrow{AB}$.'
+      );
+
+      add(8, 'Khái niệm & Phép toán',
+        'Cho hình bình hành $ABCD$. Theo quy tắc hình bình hành, tổng $\\overrightarrow{AB} + \\overrightarrow{AD}$ bằng:',
+        '$\\overrightarrow{AC}$',
+        [
+          { text: '$\\overrightarrow{BD}$', whyWrong: '$\\overrightarrow{BD}$ là hiệu $\\overrightarrow{AD} - \\overrightarrow{AB}$, không phải tổng hai vectơ cạnh xuất phát từ $A$.' },
+          { text: '$\\overrightarrow{CA}$', whyWrong: 'Bạn bị ngược hướng vectơ đường chéo rồi! Hai vectơ thành phần xuất phát từ $A$ nên vectơ tổng cũng phải xuất phát từ $A$, tức là $\\overrightarrow{AC}$.' },
+          { text: '$\\overrightarrow{DB}$', whyWrong: '$\\overrightarrow{DB} = \\overrightarrow{AB} - \\overrightarrow{AD}$, đây là hiệu chứ không phải tổng.' }
+        ],
+        'Quy tắc hình bình hành: nếu $ABCD$ là hình bình hành thì $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.',
+        { type: 'parallelogram' }
+      );
+
+      add(9, 'Khái niệm & Phép toán',
+        'Cho $I$ là trung điểm của đoạn thẳng $AB$. Đẳng thức nào sau đây là **đúng**?',
+        '$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$',
+        [
+          { text: '$\\overrightarrow{IA} = \\overrightarrow{IB}$', whyWrong: 'Vì $I$ nằm giữa $A$ và $B$ nên $\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ ngược hướng nhau. Chúng đối nhau chứ không bằng nhau.' },
+          { text: '$\\overrightarrow{AI} + \\overrightarrow{BI} = \\overrightarrow{AB}$', whyWrong: 'Hai vectơ $\\overrightarrow{AI}$ và $\\overrightarrow{BI}$ đối nhau nên tổng của chúng phải bằng $\\vec{0}$, không phải $\\overrightarrow{AB}$.' },
+          { text: '$\\overrightarrow{IA} - \\overrightarrow{IB} = \\vec{0}$', whyWrong: 'Nếu $\\overrightarrow{IA} - \\overrightarrow{IB} = \\vec{0}$ thì $\\overrightarrow{IA} = \\overrightarrow{IB}$, suy ra $A \\equiv B$ (vô lý).' }
+        ],
+        'Vì $I$ là trung điểm của $AB$ nên $\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ có cùng độ dài và ngược hướng, suy ra $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.'
+      );
+
+      add(10, 'Khái niệm & Phép toán',
+        'Cho tam giác $ABC$ có trọng tâm $G$. Đẳng thức nào sau đây là **đúng**?',
+        '$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$',
+        [
+          { text: '$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = 0$', whyWrong: 'Nhìn kỹ ký hiệu nhé! Tổng các vectơ phải là **vectơ-không** ($\\vec{0}$), không phải số thực $0$.' },
+          { text: '$\\overrightarrow{GA} + \\overrightarrow{GB} = \\overrightarrow{GC}$', whyWrong: 'Từ $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$, khi chuyển vế phải đổi dấu: $\\overrightarrow{GA} + \\overrightarrow{GB} = -\\overrightarrow{GC} = \\overrightarrow{CG}$.' },
+          { text: '$\\overrightarrow{AG} + \\overrightarrow{BG} = \\overrightarrow{CG}$', whyWrong: 'Tương tự, $\\overrightarrow{AG} + \\overrightarrow{BG} + \\overrightarrow{CG} = \\vec{0}$ nên $\\overrightarrow{AG} + \\overrightarrow{BG} = -\\overrightarrow{CG}$.' }
+        ],
+        'Tính chất trọng tâm tam giác: $G$ là trọng tâm $\\triangle ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$.',
+        { type: 'triangle_centroid' }
+      );
+
+      add(11, 'Khái niệm & Phép toán',
+        'Cho lục giác đều $ABCDEF$ tâm $O$. Số vectơ khác $\\vec{0}$ cùng phương với $\\overrightarrow{OC}$ có điểm đầu và điểm cuối là các đỉnh của lục giác là:',
+        '$6$',
+        [
+          { text: '$4$', whyWrong: 'Bạn mới đếm các cạnh $AB, BA, DE, ED$ mà quên mất đường chéo $FC$ và $CF$ cũng có giá trùng với $OC$ đấy!' },
+          { text: '$3$', whyWrong: 'Bạn đang chỉ đếm các vectơ cùng hướng mà quên các vectơ ngược hướng rồi. "Cùng phương" bao gồm cả cùng hướng và ngược hướng.' },
+          { text: '$2$', whyWrong: 'Mỗi đoạn thẳng song song hoặc trùng với $OC$ đều tạo ra 2 vectơ ngược hướng nhau. Hãy đếm đủ cả 3 đoạn $AB, FC, DE$.' }
+        ],
+        'Các đoạn thẳng nối 2 đỉnh của lục giác đều có giá song song hoặc trùng với $OC$ là $AB, FC, DE$. Mỗi đoạn cho 2 vectơ ngược hướng nên có $3 \\times 2 = 6$ vectơ: $\\overrightarrow{AB}, \\overrightarrow{BA}, \\overrightarrow{FC}, \\overrightarrow{CF}, \\overrightarrow{DE}, \\overrightarrow{ED}$.',
+        { type: 'hexagon' }
+      );
+
+      add(12, 'Khái niệm & Phép toán',
+        'Cho số thực $k < 0$ và vectơ $\\vec{a} \\neq \\vec{0}$. Nhận xét nào sau đây đúng về vectơ $k\\vec{a}$?',
+        'Ngược hướng với $\\vec{a}$ và có độ dài bằng $|k|\\cdot|\\vec{a}|$.',
+        [
+          { text: 'Cùng hướng với $\\vec{a}$ và có độ dài bằng $k|\\vec{a}|$.', whyWrong: 'Vì $k < 0$ nên $k\\vec{a}$ phải ngược hướng với $\\vec{a}$, và độ dài không thể là số âm $k|\\vec{a}|$ được.' },
+          { text: 'Ngược hướng với $\\vec{a}$ và có độ dài bằng $k|\\vec{a}|$.', whyWrong: 'Độ dài vectơ luôn không âm! Vì $k < 0$ nên độ dài phải là $|k|\\cdot|\\vec{a}| = -k|\\vec{a}|$.' },
+          { text: 'Cùng hướng với $\\vec{a}$ và có độ dài bằng $|k|\\cdot|\\vec{a}|$.', whyWrong: 'Khi nhân với số âm ($k < 0$), hướng của vectơ sẽ bị đảo ngược hoàn toàn bạn nhé.' }
+        ],
+        'Với $k < 0$ và $\\vec{a} \\neq \\vec{0}$, vectơ $k\\vec{a}$ **ngược hướng** với $\\vec{a}$ và có độ dài $|k\\vec{a}| = |k|\\cdot|\\vec{a}|$.'
+      );
+
+      add(13, 'Tích vô hướng',
+        'Cho hai vectơ $\\vec{a}$ và $\\vec{b}$ đều khác $\\vec{0}$. Góc giữa hai vectơ $\\vec{a}$ và $\\vec{b}$ nhận giá trị trong đoạn nào?',
+        '$[0^\\circ;\\, 180^\\circ]$',
+        [
+          { text: '$[0^\\circ;\\, 90^\\circ]$', whyWrong: 'Đó là góc giữa hai đường thẳng! Còn góc giữa hai vectơ có thể là góc tù (lên đến $180^\\circ$ khi hai vectơ ngược hướng).' },
+          { text: '$(0^\\circ;\\, 180^\\circ)$', whyWrong: 'Thiếu hai đầu mút rồi bạn ơi: hai vectơ cùng hướng có góc $0^\\circ$, ngược hướng có góc $180^\\circ$.' },
+          { text: '$[0^\\circ;\\, 360^\\circ]$', whyWrong: 'Góc giữa hai vectơ không phân biệt chiều quay nên không vượt quá $180^\\circ$.' }
+        ],
+        'Góc giữa hai vectơ khác $\\vec{0}$ luôn thỏa mãn $0^\\circ \\le (\\vec{a}, \\vec{b}) \\le 180^\\circ$.'
+      );
+
+      add(14, 'Tích vô hướng',
+        'Nếu hai vectơ khác $\\vec{0}$ vuông góc với nhau thì tích vô hướng của chúng bằng:',
+        '$0$',
+        [
+          { text: '$\\vec{0}$', whyWrong: 'Cẩn thận bản chất nhé! Tích vô hướng của hai vectơ là một **số thực**, không phải là một vectơ.' },
+          { text: '$1$', whyWrong: 'Vì $\\cos 90^\\circ = 0$ chứ không phải $1$, nên tích vô hướng phải bằng $0$.' },
+          { text: '$-1$', whyWrong: 'Tích vô hướng chỉ âm khi góc giữa hai vectơ là góc tù. Ở đây góc bằng $90^\\circ$ nên $\\cos 90^\\circ = 0$.' }
+        ],
+        'Ta có $\\vec{a} \\cdot \\vec{b} = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos 90^\\circ = 0$.'
+      );
+
+      add(15, 'Hệ trục tọa độ',
+        'Trong mặt phẳng tọa độ $Oxy$, nếu $\\vec{u} = x\\vec{i} + y\\vec{j}$ thì tọa độ của vectơ $\\vec{u}$ là:',
+        '$(x;\\, y)$',
+        [
+          { text: '$(y;\\, x)$', whyWrong: 'Bạn bị đảo ngược hoành độ và tung độ rồi! Hệ số của $\\vec{i}$ luôn viết trước (hoành độ), hệ số của $\\vec{j}$ viết sau (tung độ).' },
+          { text: '$(-x;\\, -y)$', whyWrong: 'Không cần đổi dấu hệ số của $\\vec{i}$ và $\\vec{j}$ khi viết tọa độ vectơ đâu nhé.' },
+          { text: '$(x + y;\\, 0)$', whyWrong: 'Hoành độ và tung độ là hai thành phần độc lập theo hai trục $Ox, Oy$, không cộng gộp lại được.' }
+        ],
+        'Theo định nghĩa tọa độ vectơ trong hệ trục $(O; \\vec{i}, \\vec{j})$, $\\vec{u} = x\\vec{i} + y\\vec{j} \\Leftrightarrow \\vec{u} = (x;\\, y)$.'
+      );
+
+      // 16-50: Level 1 Seeded Archetypes (35 questions)
+      const rng1 = createRng(1001);
+
+      // Archetype 1A (5 câu): Tọa độ vectơ AB từ 2 điểm A, B
+      for (let k = 0; k < 5; k++) {
+        const xA = randInt(rng1, -5, 5), yA = randInt(rng1, -5, 5);
+        let xB = randInt(rng1, -5, 5), yB = randInt(rng1, -5, 5);
+        if (xA === xB && yA === yB) xB += 2;
+        const dx = xB - xA, dy = yB - yA;
+        add(1, 'Hệ trục tọa độ',
+          `Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:`,
+          `$${fmtVec(dx, dy)}$`,
+          [
+            { text: `$${fmtVec(-dx, -dy)}$`, whyWrong: 'Bạn đã lấy tọa độ $A$ trừ tọa độ $B$ rồi! Hãy nhớ quy tắc: "ngọn trừ gốc", tức là lấy tọa độ điểm cuối $B$ trừ điểm đầu $A$.' },
+            { text: `$${fmtVec(xA + xB, yA + yB)}$`, whyWrong: 'Bạn đang cộng tọa độ hai điểm lại thay vì trừ nhau. Để tìm $\\overrightarrow{AB}$, ta phải lấy $B - A$.' },
+            { text: `$${fmtVec(dy, dx)}$`, whyWrong: 'Hoành độ và tung độ bị hoán đổi vị trí rồi! Hoành độ là $x_B - x_A$, tung độ là $y_B - y_A$.' }
+          ],
+          `Ta có $\\overrightarrow{AB} = (x_B - x_A;\\, y_B - y_A) = (${xB} - (${xA});\\, ${yB} - (${yA})) = ${fmtVec(dx, dy)}$.`
+        );
+      }
+
+      // Archetype 1B (5 câu): Tọa độ trung điểm đoạn thẳng
+      for (let k = 0; k < 5; k++) {
+        const mx = randInt(rng1, -4, 5), my = randInt(rng1, -4, 5);
+        const dx = randNonZero(rng1, -4, 4), dy = randNonZero(rng1, -4, 4);
+        const xA = mx - dx, yA = my - dy;
+        const xB = mx + dx, yB = my + dy;
+        add(1, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là:`,
+          `$${fmtVec(mx, my)}$`,
+          [
+            { text: `$${fmtVec(xA + xB, yA + yB)}$`, whyWrong: 'Bạn đã cộng tọa độ $A$ và $B$ nhưng quên chia đôi cho $2$ rồi!' },
+            { text: `$${fmtVec(dx, dy)}$`, whyWrong: 'Bạn đang lấy $(B - A)/2$ thay vì $(A + B)/2$. Công thức trung điểm là phép cộng rồi chia $2$ nhé.' },
+            { text: `$${fmtVec(-mx, -my)}$`, whyWrong: 'Kiểm tra lại dấu khi cộng hai số nguyên nhé, bạn đang bị ngược dấu kết quả.' }
+          ],
+          `Tọa độ trung điểm $I$ là: $x_I = \\dfrac{${xA} + (${xB})}{2} = ${mx}$, $y_I = \\dfrac{${yA} + (${yB})}{2} = ${my}$. Vậy $I${fmtVec(mx, my)}$.`
+        );
+      }
+
+      // Archetype 1C (5 câu): Tọa độ trọng tâm tam giác
+      for (let k = 0; k < 5; k++) {
+        const gx = randInt(rng1, -3, 4), gy = randInt(rng1, -3, 4);
+        const xA = randInt(rng1, -4, 4), yA = randInt(rng1, -4, 4);
+        const xB = randInt(rng1, -4, 4), yB = randInt(rng1, -4, 4);
+        const xC = 3 * gx - xA - xB, yC = 3 * gy - yA - yB;
+        add(1, 'Hệ trục tọa độ',
+          `Cho tam giác $ABC$ với $${fmtPt('A', xA, yA)}$, $${fmtPt('B', xB, yB)}$, $${fmtPt('C', xC, yC)}$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là:`,
+          `$${fmtVec(gx, gy)}$`,
+          [
+            { text: `$${fmtVec(3 * gx, 3 * gy)}$`, whyWrong: 'Bạn đã cộng tọa độ 3 đỉnh nhưng quên chia cho $3$ rồi!' },
+            { text: `$${fmtVec(gx + 1, gy - 1)}$`, whyWrong: 'Hãy tính cẩn thận lại tổng $x_A + x_B + x_C$ và $y_A + y_B + y_C$ rồi chia cho $3$ nhé.' },
+            { text: `$${fmtVec(gy, gx)}$`, whyWrong: 'Bạn bị đảo thứ tự hoành độ và tung độ của trọng tâm $G$ rồi.' }
+          ],
+          `Trọng tâm $G$ có tọa độ: $x_G = \\dfrac{${xA} + (${xB}) + (${xC})}{3} = ${gx}$, $y_G = \\dfrac{${yA} + (${yB}) + (${yC})}{3} = ${gy}$. Vậy $G${fmtVec(gx, gy)}$.`
+        );
+      }
+
+      // Archetype 1D (5 câu): Độ dài vectơ cho trước tọa độ
+      const pythPairs = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [1, 2, null]];
+      for (let k = 0; k < 5; k++) {
+        const [a0, b0] = pythPairs[k];
+        const sx = k % 2 === 0 ? 1 : -1;
+        const sy = k % 3 === 0 ? -1 : 1;
+        const x = a0 * sx, y = b0 * sy;
+        const n = x * x + y * y;
+        add(1, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho vectơ $\\vec{u} = ${fmtVec(x, y)}$. Độ dài của vectơ $\\vec{u}$ bằng:`,
+          `$${fmtSqrt(n)}$`,
+          [
+            { text: `$${n}$`, whyWrong: 'Bạn đã tính $x^2 + y^2$ nhưng quên lấy căn bậc hai rồi! Công thức độ dài là $|\\vec{u}| = \\sqrt{x^2 + y^2}$.' },
+            { text: `$${Math.abs(x) + Math.abs(y)}$`, whyWrong: 'Bạn đang cộng $|x| + |y|$ thay vì dùng định lý Pythagore $\\sqrt{x^2 + y^2}$ nhé.' },
+            { text: `$${Math.abs(x * x - y * y)}$`, whyWrong: 'Trong công thức độ dài vectơ là dấu cộng ($x^2 + y^2$), không phải dấu trừ.' }
+          ],
+          `Độ dài của vectơ $\\vec{u}$ là $|\\vec{u}| = \\sqrt{(${x})^2 + (${y})^2} = \\sqrt{${n}} = ${fmtSqrt(n)}$.`
+        );
+      }
+
+      // Archetype 1E (5 câu): Tổng/hiệu 2 vectơ theo tọa độ
+      for (let k = 0; k < 5; k++) {
+        const x1 = randNonZero(rng1, -5, 5), y1 = randNonZero(rng1, -5, 5);
+        const x2 = randNonZero(rng1, -5, 5), y2 = randNonZero(rng1, -5, 5);
+        const isAdd = k % 2 === 0;
+        const rx = isAdd ? x1 + x2 : x1 - x2;
+        const ry = isAdd ? y1 + y2 : y1 - y2;
+        const op = isAdd ? '+' : '-';
+        add(1, 'Hệ trục tọa độ',
+          `Cho hai vectơ $\\vec{a} = ${fmtVec(x1, y1)}$ và $\\vec{b} = ${fmtVec(x2, y2)}$. Tọa độ của vectơ $\\vec{a} ${op} \\vec{b}$ là:`,
+          `$${fmtVec(rx, ry)}$`,
+          [
+            { text: `$${fmtVec(isAdd ? x1 - x2 : x1 + x2, isAdd ? y1 - y2 : y1 + y2)}$`, whyWrong: `Bạn bị nhầm phép tính ${isAdd ? 'cộng thành trừ' : 'trừ thành cộng'} rồi! Hãy đọc kỹ yêu cầu $\\vec{a} ${op} \\vec{b}$.` },
+            { text: `$${fmtVec(x1 * x2, y1 * y2)}$`, whyWrong: 'Đây là phép cộng/trừ từng tọa độ tương ứng, không phải nhân tọa độ với nhau.' },
+            { text: `$${fmtVec(-rx, -ry)}$`, whyWrong: 'Bạn bị ngược dấu kết quả. Kiểm tra lại thứ tự thực hiện phép tính nhé.' }
+          ],
+          `Ta có $\\vec{a} ${op} \\vec{b} = (${x1} ${op} (${x2});\\, ${y1} ${op} (${y2})) = ${fmtVec(rx, ry)}$.`
+        );
+      }
+
+      // Archetype 1F (5 câu): Nhân một số với vectơ theo tọa độ
+      for (let k = 0; k < 5; k++) {
+        const c = [-3, -2, 2, 3, 4][k];
+        const x = randNonZero(rng1, -4, 4), y = randNonZero(rng1, -4, 4);
+        add(1, 'Hệ trục tọa độ',
+          `Cho vectơ $\\vec{v} = ${fmtVec(x, y)}$. Tọa độ của vectơ $${c}\\vec{v}$ là:`,
+          `$${fmtVec(c * x, c * y)}$`,
+          [
+            { text: `$${fmtVec(c * x, y)}$`, whyWrong: `Bạn mới nhân $${c}$ với hoành độ mà quên nhân với tung độ rồi! Phải nhân đều cả hai tọa độ.` },
+            { text: `$${fmtVec(x + c, y + c)}$`, whyWrong: `Đây là phép nhân $${c}\\vec{v}$, không phải cộng thêm $${c}$ vào từng tọa độ.` },
+            { text: `$${fmtVec(-c * x, -c * y)}$`, whyWrong: 'Kiểm tra lại dấu khi nhân số nguyên nhé, bạn đang bị ngược dấu kết quả.' }
+          ],
+          `Ta có $${c}\\vec{v} = (${c} \\cdot (${x});\\, ${c} \\cdot (${y})) = ${fmtVec(c * x, c * y)}$.`
+        );
+      }
+
+      // Archetype 1G (5 câu): Tích vô hướng cơ bản theo định nghĩa
+      const basicAngles = [
+        { deg: 0, cosText: '1', mul: 1 },
+        { deg: 60, cosText: '\\dfrac{1}{2}', mul: 0.5 },
+        { deg: 90, cosText: '0', mul: 0 },
+        { deg: 120, cosText: '-\\dfrac{1}{2}', mul: -0.5 },
+        { deg: 180, cosText: '-1', mul: -1 }
+      ];
+      for (let k = 0; k < 5; k++) {
+        const a = 2 * (k + 1), b = 4;
+        const ang = basicAngles[k];
+        const ans = a * b * ang.mul;
+        add(1, 'Tích vô hướng',
+          `Cho $|\\vec{a}| = ${a}$, $|\\vec{b}| = ${b}$ và góc $(\\vec{a}, \\vec{b}) = ${ang.deg}^\\circ$. Tích vô hướng $\\vec{a} \\cdot \\vec{b}$ bằng:`,
+          `$${ans}$`,
+          [
+            { text: `$${-ans === ans ? a * b : -ans}$`, whyWrong: `Cẩn thận dấu của $\\cos ${ang.deg}^\\circ$ nhé! Với góc tù thì $\\cos$ âm, còn góc nhọn thì $\\cos$ dương.` },
+            { text: `$${a * b === ans ? a + b : a * b}$`, whyWrong: 'Bạn quên nhân thêm với $\\cos(\\vec{a}, \\vec{b})$ rồi!' },
+            { text: `$${a * b / 2 === ans ? a * b * 2 : a * b / 2}$`, whyWrong: `Hãy kiểm tra lại giá trị lượng giác $\\cos ${ang.deg}^\\circ = ${ang.cosText}$ nhé.` }
+          ],
+          `Áp dụng định nghĩa: $\\vec{a}\\cdot\\vec{b} = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos ${ang.deg}^\\circ = ${a}\\cdot ${b}\\cdot (${ang.cosText}) = ${ans}$.`
+        );
+      }
+
+      // -----------------------------------------------------------------------
+      // LEVEL 2: TRUNG BÌNH / THÔNG HIỂU (CÂU 51 – 100)
+      // -----------------------------------------------------------------------
+      const rng2 = createRng(2002);
+
+      // 51-55: Rút gọn biểu thức vectơ nhiều hạng tử
+      add(2, 'Khái niệm & Phép toán',
+        'Cho 4 điểm bất kỳ $A, B, C, D$. Biểu thức $\\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} + \\overrightarrow{DA}$ bằng:',
+        '$\\vec{0}$',
+        [
+          { text: '$\\overrightarrow{AD}$', whyWrong: 'Bạn mới cộng 3 vectơ đầu ($\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$) mà quên cộng thêm $\\overrightarrow{DA}$ rồi!' },
+          { text: '$2\\overrightarrow{AD}$', whyWrong: '$\\overrightarrow{AD}$ và $\\overrightarrow{DA}$ là hai vectơ đối nhau nên cộng lại triệt tiêu bằng $\\vec{0}$, không phải $2\\overrightarrow{AD}$.' },
+          { text: '$\\overrightarrow{AC}$', whyWrong: 'Hãy sắp xếp lại các vectơ theo thứ tự nối đuôi $A \\to B \\to C \\to D \\to A$ để thấy chúng tạo thành một vòng khép kín.' }
+        ],
+        'Sắp xếp lại theo quy tắc nối đuôi: $(\\overrightarrow{AB} + \\overrightarrow{BC}) + (\\overrightarrow{CD} + \\overrightarrow{DA}) = \\overrightarrow{AC} + \\overrightarrow{CA} = \\vec{0}$.'
+      );
+
+      add(2, 'Khái niệm & Phép toán',
+        'Cho 4 điểm bất kỳ $A, B, C, D$. Biểu thức $\\overrightarrow{AB} - \\overrightarrow{CD} + \\overrightarrow{BC} - \\overrightarrow{AD}$ bằng:',
+        '$2\\overrightarrow{DC}$',
+        [
+          { text: '$\\vec{0}$', whyWrong: 'Cẩn thận dấu trừ trước $\\overrightarrow{CD}$ nhé! $-\\overrightarrow{CD} = +\\overrightarrow{DC}$, khi gom lại với $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{DC}$ ta được $2\\overrightarrow{DC}$ chứ không triệt tiêu.' },
+          { text: '$2\\overrightarrow{CD}$', whyWrong: 'Bạn bị ngược hướng vectơ rồi: $\\overrightarrow{AC} - \\overrightarrow{AD} = \\overrightarrow{DC}$ và $-\\overrightarrow{CD} = \\overrightarrow{DC}$.' },
+          { text: '$\\overrightarrow{DC}$', whyWrong: 'Bạn bị thiếu mất một lần $\\overrightarrow{DC}$ khi gom nhóm rồi.' }
+        ],
+        'Ta có $(\\overrightarrow{AB} + \\overrightarrow{BC}) - \\overrightarrow{AD} - \\overrightarrow{CD} = \\overrightarrow{AC} - \\overrightarrow{AD} + \\overrightarrow{DC} = \\overrightarrow{DC} + \\overrightarrow{DC} = 2\\overrightarrow{DC}$.'
+      );
+
+      add(2, 'Khái niệm & Phép toán',
+        'Cho tam giác $ABC$ có $M, N$ lần lượt là trung điểm của $AB$ và $AC$. Khẳng định nào sau đây là **đúng**?',
+        '$\\overrightarrow{MN} = \\dfrac{1}{2}\\overrightarrow{BC}$',
+        [
+          { text: '$\\overrightarrow{MN} = 2\\overrightarrow{BC}$', whyWrong: 'Đường trung bình $MN$ chỉ dài bằng một nửa cạnh đáy $BC$ thôi, không thể gấp đôi được.' },
+          { text: '$\\overrightarrow{MN} = -\\dfrac{1}{2}\\overrightarrow{BC}$', whyWrong: 'Đi từ $M$ đến $N$ cùng hướng với đi từ $B$ đến $C$, nên hệ số phải mang dấu dương.' },
+          { text: '$\\overrightarrow{MN} = \\dfrac{1}{2}\\overrightarrow{CB}$', whyWrong: '$\\overrightarrow{MN}$ và $\\overrightarrow{CB}$ ngược hướng nhau bạn nhé.' }
+        ],
+        'Vì $MN$ là đường trung bình của $\\triangle ABC$ nên $MN \\parallel BC$, $MN = \\dfrac{1}{2}BC$ và $\\overrightarrow{MN}$ cùng hướng với $\\overrightarrow{BC}$. Vậy $\\overrightarrow{MN} = \\dfrac{1}{2}\\overrightarrow{BC}$.'
+      );
+
+      add(2, 'Khái niệm & Phép toán',
+        'Cho hình vuông $ABCD$ cạnh $a$. Độ dài của vectơ $\\overrightarrow{AB} + \\overrightarrow{AD}$ bằng:',
+        '$a\\sqrt{2}$',
+        [
+          { text: '$2a$', whyWrong: 'Cẩn thận nhé! $|\\overrightarrow{AB} + \\overrightarrow{AD}|$ không bằng $|\\overrightarrow{AB}| + |\\overrightarrow{AD}|$ vì hai vectơ này không cùng hướng mà vuông góc nhau.' },
+          { text: '$a$', whyWrong: 'Theo quy tắc hình bình hành, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ là đường chéo hình vuông, dài hơn cạnh $a$.' },
+          { text: '$\\dfrac{a\\sqrt{2}}{2}$', whyWrong: 'Đây chỉ là nửa độ dài đường chéo $AC$ (tức là $OA$) thôi bạn nhé.' }
+        ],
+        'Theo quy tắc hình bình hành, $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. Suy ra $|\\overrightarrow{AB} + \\overrightarrow{AD}| = AC = a\\sqrt{2}$.'
+      );
+
+      add(2, 'Khái niệm & Phép toán',
+        'Cho tam giác đều $ABC$ cạnh $a$. Độ dài của vectơ $\\overrightarrow{AB} + \\overrightarrow{AC}$ bằng:',
+        '$a\\sqrt{3}$',
+        [
+          { text: '$2a$', whyWrong: 'Hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ tạo với nhau góc $60^\\circ$ chứ không cùng hướng, nên không thể cộng độ dài trực tiếp thành $2a$.' },
+          { text: '$\\dfrac{a\\sqrt{3}}{2}$', whyWrong: 'Đây là độ dài đường trung tuyến $AM$! Còn $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$ nên độ dài phải gấp đôi $AM$.' },
+          { text: '$a$', whyWrong: 'Độ dài bằng $a$ là của hiệu $|\\overrightarrow{AB} - \\overrightarrow{AC}| = |\\overrightarrow{CB}| = a$, không phải của tổng.' }
+        ],
+        'Gọi $M$ là trung điểm $BC$, ta có $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AM}$. Vì $\\triangle ABC$ đều cạnh $a$ nên $AM = \\dfrac{a\\sqrt{3}}{2}$, suy ra $|\\overrightarrow{AB} + \\overrightarrow{AC}| = 2AM = a\\sqrt{3}$.'
+      );
+
+      // Archetype 2A (5 câu): Độ dài tổng/hiệu trong hình chữ nhật
+      const rectPairs = [[3, 4], [6, 8], [5, 12], [8, 15], [2, 4]];
+      for (let k = 0; k < 5; k++) {
+        const [a, b] = rectPairs[k];
+        const diag = a * a + b * b;
+        add(2, 'Khái niệm & Phép toán',
+          `Cho hình chữ nhật $ABCD$ có $AB = ${a}$ và $AD = ${b}$. Độ dài của vectơ $\\overrightarrow{AB} + \\overrightarrow{AD}$ bằng:`,
+          `$${fmtSqrt(diag)}$`,
+          [
+            { text: `$${a + b}$`, whyWrong: 'Bạn đang cộng trực tiếp hai độ dài $AB + AD$! Vì hai vectơ vuông góc nhau, ta phải dùng quy tắc hình bình hành rồi tính đường chéo theo Pythagore.' },
+            { text: `$${Math.abs(a - b)}$`, whyWrong: 'Độ dài đường chéo hình chữ nhật phải lớn hơn cả hai cạnh, không thể là hiệu hai cạnh được.' },
+            { text: `$${diag}$`, whyWrong: 'Bạn quên lấy căn bậc hai của $AB^2 + AD^2$ rồi!' }
+          ],
+          `Theo quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. Suy ra $|\\overrightarrow{AB} + \\overrightarrow{AD}| = AC = \\sqrt{${a}^2 + ${b}^2} = ${fmtSqrt(diag)}$.`
+        );
+      }
+
+      // Archetype 2B (5 câu): Tổ hợp tuyến tính tọa độ m*u + n*v
+      for (let k = 0; k < 5; k++) {
+        const x1 = randNonZero(rng2, -4, 4), y1 = randNonZero(rng2, -4, 4);
+        const x2 = randNonZero(rng2, -4, 4), y2 = randNonZero(rng2, -4, 4);
+        const m = [2, 3, 2, -2, 3][k], n = [-1, 2, -3, 3, -2][k];
+        const rx = m * x1 + n * x2, ry = m * y1 + n * y2;
+        add(2, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho $\\vec{u} = ${fmtVec(x1, y1)}$ và $\\vec{v} = ${fmtVec(x2, y2)}$. Tọa độ của vectơ $\\vec{w} = ${fmtLinear(m, n)}$ là:`,
+          `$${fmtVec(rx, ry)}$`,
+          [
+            { text: `$${fmtVec(m * x1 - n * x2, m * y1 - n * y2)}$`, whyWrong: 'Bạn bị nhầm dấu ở hạng tử thứ hai rồi! Hãy kiểm tra lại phép nhân dấu với hệ số của $\\vec{v}$.' },
+            { text: `$${fmtVec(x1 + x2, y1 + y2)}$`, whyWrong: 'Bạn quên nhân các hệ số vào tọa độ của $\\vec{u}$ và $\\vec{v}$ trước khi cộng/trừ.' },
+            { text: `$${fmtVec(rx, -ry)}$`, whyWrong: 'Hoành độ đúng rồi nhưng tung độ bị sai dấu. Thử tính lại tung độ một lần nữa nhé.' }
+          ],
+          `Ta có $\\vec{w} = (${m}\\cdot(${x1}) + (${n})\\cdot(${x2});\\, ${m}\\cdot(${y1}) + (${n})\\cdot(${y2})) = ${fmtVec(rx, ry)}$.`
+        );
+      }
+
+      // Archetype 2C (5 câu): Tìm đỉnh thứ tư D của hình bình hành ABCD
+      for (let k = 0; k < 5; k++) {
+        const xA = randInt(rng2, -4, 4), yA = randInt(rng2, -4, 4);
+        const xB = randInt(rng2, -4, 4), yB = randInt(rng2, -4, 4);
+        const xC = randInt(rng2, -4, 4), yC = randInt(rng2, -4, 4);
+        const xD = xA + xC - xB, yD = yA + yC - yB;
+        add(2, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho ba điểm $${fmtPt('A', xA, yA)}$, $${fmtPt('B', xB, yB)}$, $${fmtPt('C', xC, yC)}$. Tìm tọa độ điểm $D$ để $ABCD$ là hình bình hành.`,
+          `$${fmtVec(xD, yD)}$`,
+          [
+            { text: `$${fmtVec(xB + xC - xA, yB + yC - yA)}$`, whyWrong: 'Bạn đang giải theo $\\overrightarrow{AB} = \\overrightarrow{CD}$ (sai thứ tự đỉnh)! Hình bình hành $ABCD$ phải có $\\overrightarrow{AB} = \\overrightarrow{DC}$, tức là $D = A + C - B$.' },
+            { text: `$${fmtVec(xA + xB - xC, yA + yB - yC)}$`, whyWrong: 'Kết quả này cho hình bình hành $ABDC$, không phải $ABCD$. Chú ý đúng thứ tự vòng đỉnh nhé!' },
+            { text: `$${fmtVec(xA + xB + xC, yA + yB + yC)}$`, whyWrong: 'Không cộng cả 3 đỉnh lại được; từ $\\overrightarrow{AB} = \\overrightarrow{DC}$ ta rút ra $x_D = x_A + x_C - x_B$.' }
+          ],
+          `Để $ABCD$ là hình bình hành thì $\\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow \\begin{cases} x_B - x_A = x_C - x_D \\\\ y_B - y_A = y_C - y_D \\end{cases} \\Leftrightarrow \\begin{cases} x_D = ${xA} + (${xC}) - (${xB}) = ${xD} \\\\ y_D = ${yA} + (${yC}) - (${yB}) = ${yD} \\end{cases}$. Vậy $D${fmtVec(xD, yD)}$.`,
+          { type: 'parallelogram' }
+        );
+      }
+
+      // Archetype 2D (5 câu): Điều kiện cùng phương tìm tham số m
+      for (let k = 0; k < 5; k++) {
+        const x1 = randNonZero(rng2, -4, 4), y1 = randNonZero(rng2, -4, 4);
+        const t = [-3, -2, 2, 3, -4][k];
+        const x2 = x1 * t, mAns = y1 * t;
+        add(2, 'Hệ trục tọa độ',
+          `Cho hai vectơ $\\vec{a} = ${fmtVec(x1, y1)}$ và $\\vec{b} = (${x2};\\, m)$. Tìm giá trị của $m$ để hai vectơ $\\vec{a}$ và $\\vec{b}$ cùng phương.`,
+          `$m = ${mAns}$`,
+          [
+            { text: `$m = ${-mAns}$`, whyWrong: 'Kiểm tra lại dấu khi giải phương trình tích chéo $x_1 y_2 = x_2 y_1$ nhé, bạn đang bị ngược dấu.' },
+            { text: `$m = ${fmtFrac(-x1 * x2, y1)}$`, whyWrong: 'Bạn đang dùng nhầm điều kiện vuông góc ($x_1 x_2 + y_1 y_2 = 0$) thay vì điều kiện cùng phương ($x_1 y_2 - x_2 y_1 = 0$) rồi!' },
+            { text: `$m = ${y1 + t}$`, whyWrong: 'Hai vectơ cùng phương có tọa độ tỉ lệ với nhau theo phép nhân, không phải phép cộng.' }
+          ],
+          `Hai vectơ $\\vec{a}, \\vec{b}$ cùng phương khi và chỉ khi $x_1 y_2 - x_2 y_1 = 0 \\Leftrightarrow ${x1}m - (${x2})\\cdot(${y1}) = 0 \\Leftrightarrow m = ${mAns}$.`
+        );
+      }
+
+      // Archetype 2E (5 câu): Tích vô hướng theo tọa độ
+      for (let k = 0; k < 5; k++) {
+        const x1 = randNonZero(rng2, -5, 5), y1 = randNonZero(rng2, -5, 5);
+        const x2 = randNonZero(rng2, -5, 5), y2 = randNonZero(rng2, -5, 5);
+        const dot = x1 * x2 + y1 * y2;
+        const cross = x1 * y2 - x2 * y1;
+        add(2, 'Tích vô hướng',
+          `Trong mặt phẳng $Oxy$, cho $\\vec{u} = ${fmtVec(x1, y1)}$ và $\\vec{v} = ${fmtVec(x2, y2)}$. Tích vô hướng $\\vec{u} \\cdot \\vec{v}$ bằng:`,
+          `$${dot}$`,
+          [
+            { text: `$${x1 * x2 - y1 * y2}$`, whyWrong: 'Trong công thức tích vô hướng là dấu cộng: $x_1 x_2 + y_1 y_2$, không phải dấu trừ bạn nhé.' },
+            { text: `$${cross === dot ? dot + 2 : cross}$`, whyWrong: 'Bạn đang nhân chéo $x_1 y_2 - x_2 y_1$ (điều kiện cùng phương) rồi! Tích vô hướng là hoành nhân hoành cộng tung nhân tung.' },
+            { text: `$${fmtVec(x1 * x2, y1 * y2)}$`, whyWrong: 'Tích vô hướng của hai vectơ phải là một **số thực**, không phải là một vectơ!' }
+          ],
+          `Ta có $\\vec{u} \\cdot \\vec{v} = (${x1})\\cdot(${x2}) + (${y1})\\cdot(${y2}) = ${x1 * x2} + (${y1 * y2}) = ${dot}$.`
+        );
+      }
+
+      // Archetype 2F (5 câu): Tìm m để hai vectơ vuông góc
+      for (let k = 0; k < 5; k++) {
+        const x1 = randNonZero(rng2, -4, 4), y1 = randNonZero(rng2, -3, 3);
+        const mAns = randNonZero(rng2, -5, 5);
+        const x2 = -y1 * mAns / gcd(Math.abs(x1), Math.abs(y1));
+        // Simpler clean integer construction: u = (a, b), v = (m, c) => a*m + b*c = 0
+        const a = [2, -3, 4, -2, 5][k];
+        const b = [3, 2, -2, 5, -3][k];
+        const c = [4, 6, 6, 2, 5][k];
+        const mVal = -(b * c) / a; // guaranteed integer
+        add(2, 'Tích vô hướng',
+          `Cho hai vectơ $\\vec{u} = ${fmtVec(a, b)}$ và $\\vec{v} = (m;\\, ${c})$. Tìm $m$ để $\\vec{u} \\perp \\vec{v}$.`,
+          `$m = ${mVal}$`,
+          [
+            { text: `$m = ${-mVal}$`, whyWrong: 'Bạn quên đổi dấu khi chuyển vế từ phương trình $a\\cdot m + b\\cdot c = 0$ rồi!' },
+            { text: `$m = ${fmtFrac(a * c, b)}$`, whyWrong: 'Bạn đang dùng nhầm điều kiện cùng phương ($a\\cdot c = b\\cdot m$) thay vì điều kiện vuông góc ($\\vec{u}\\cdot\\vec{v} = 0$).' },
+            { text: `$m = ${mVal + 2}$`, whyWrong: 'Thử thay lại giá trị này vào biểu thức $\\vec{u}\\cdot\\vec{v}$ xem có bằng $0$ không nhé.' }
+          ],
+          `Ta có $\\vec{u} \\perp \\vec{v} \\Leftrightarrow \\vec{u}\\cdot\\vec{v} = 0 \\Leftrightarrow ${a}m + (${b})\\cdot(${c}) = 0 \\Leftrightarrow ${a}m = ${-b * c} \\Leftrightarrow m = ${mVal}$.`
+        );
+      }
+
+      // Archetype 2G (5 câu): Bẫy góc giữa hai vectơ chưa chung gốc (tam giác đều/vuông cân)
+      const angleTraps = [
+        {
+          prompt: 'Cho tam giác đều $ABC$. Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng:',
+          ans: '$120^\\circ$',
+          w1: { text: '$60^\\circ$', whyWrong: 'Bẫy kinh điển đấy! Hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ chưa chung gốc. Khi tịnh tiến về chung gốc $B$, góc giữa chúng bù với góc $\\widehat{B} = 60^\\circ$, nên bằng $180^\\circ - 60^\\circ = 120^\\circ$.' },
+          w2: { text: '$30^\\circ$', whyWrong: 'Góc trong của tam giác đều là $60^\\circ$, còn góc giữa hai vectơ nối đuôi $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ phải là góc tù $120^\\circ$.' },
+          w3: { text: '$90^\\circ$', whyWrong: 'Tam giác đều không có góc vuông nên hai vectơ cạnh không thể vuông góc.' },
+          sol: 'Vẽ $\\overrightarrow{BD} = \\overrightarrow{AB}$. Khi đó $(\\overrightarrow{AB}, \\overrightarrow{BC}) = (\\overrightarrow{BD}, \\overrightarrow{BC}) = \\widehat{CBD} = 180^\\circ - 60^\\circ = 120^\\circ$.'
+        },
+        {
+          prompt: 'Cho tam giác vuông cân $ABC$ tại $A$. Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng:',
+          ans: '$135^\\circ$',
+          w1: { text: '$45^\\circ$', whyWrong: 'Cẩn thận nhé! $\\widehat{B} = 45^\\circ$ là góc giữa $\\overrightarrow{BA}$ và $\\overrightarrow{BC}$ (chung gốc $B$). Còn $\\overrightarrow{AB}$ ngược hướng $\\overrightarrow{BA}$ nên góc phải là $180^\\circ - 45^\\circ = 135^\\circ$.' },
+          w2: { text: '$90^\\circ$', whyWrong: 'Góc $90^\\circ$ nằm tại đỉnh $A$ (giữa $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$), không phải giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$.' },
+          w3: { text: '$120^\\circ$', whyWrong: 'Tam giác vuông cân có các góc nhọn bằng $45^\\circ$, nên góc bù với nó phải là $135^\\circ$.' },
+          sol: 'Vì $\\triangle ABC$ vuông cân tại $A$ nên $\\widehat{B} = 45^\\circ$. Do $(\\overrightarrow{AB}, \\overrightarrow{BC}) = 180^\\circ - (\\overrightarrow{BA}, \\overrightarrow{BC}) = 180^\\circ - 45^\\circ = 135^\\circ$.'
+        },
+        {
+          prompt: 'Cho hình vuông $ABCD$. Góc giữa hai vectơ $\\overrightarrow{AC}$ và $\\overrightarrow{BA}$ bằng:',
+          ans: '$135^\\circ$',
+          w1: { text: '$45^\\circ$', whyWrong: 'Bạn chưa đưa hai vectơ về chung gốc! $(\\overrightarrow{AC}, \\overrightarrow{AB}) = 45^\\circ$, còn $\\overrightarrow{BA}$ ngược hướng với $\\overrightarrow{AB}$ nên góc là $180^\\circ - 45^\\circ = 135^\\circ$.' },
+          w2: { text: '$90^\\circ$', whyWrong: 'Hai đường chéo $AC$ và $BD$ mới vuông góc nhau, còn $AC$ và $BA$ tạo góc $45^\\circ$ (góc giữa đường thẳng).' },
+          w3: { text: '$60^\\circ$', whyWrong: 'Đường chéo hình vuông chia góc vuông thành hai góc $45^\\circ$, không liên quan đến $60^\\circ$.' },
+          sol: 'Ta có $(\\overrightarrow{AC}, \\overrightarrow{AB}) = \\widehat{BAC} = 45^\\circ$. Vì $\\overrightarrow{BA} = -\\overrightarrow{AB}$ nên $(\\overrightarrow{AC}, \\overrightarrow{BA}) = 180^\\circ - 45^\\circ = 135^\\circ$.'
+        },
+        {
+          prompt: 'Cho tam giác đều $ABC$ có đường cao $AH$. Góc giữa hai vectơ $\\overrightarrow{AH}$ và $\\overrightarrow{BA}$ bằng:',
+          ans: '$150^\\circ$',
+          w1: { text: '$30^\\circ$', whyWrong: 'Chú ý hướng nhé! $(\\overrightarrow{AH}, \\overrightarrow{AB}) = 30^\\circ$, còn $\\overrightarrow{BA}$ ngược hướng với $\\overrightarrow{AB}$ nên góc là $180^\\circ - 30^\\circ = 150^\\circ$.' },
+          w2: { text: '$60^\\circ$', whyWrong: 'Đường cao $AH$ đồng thời là phân giác góc $A = 60^\\circ$ nên $\\widehat{BAH} = 30^\\circ$, và góc giữa $\\overrightarrow{AH}, \\overrightarrow{BA}$ bù với $30^\\circ$.' },
+          w3: { text: '$120^\\circ$', whyWrong: 'Góc bù với $30^\\circ$ là $150^\\circ$, không phải $120^\\circ$.' },
+          sol: 'Trong $\\triangle ABC$ đều, $\\widehat{BAH} = 30^\\circ \\Rightarrow (\\overrightarrow{AH}, \\overrightarrow{AB}) = 30^\\circ$. Suy ra $(\\overrightarrow{AH}, \\overrightarrow{BA}) = 180^\\circ - 30^\\circ = 150^\\circ$.'
+        },
+        {
+          prompt: 'Cho lục giác đều $ABCDEF$ tâm $O$. Góc giữa hai vectơ $\\overrightarrow{OA}$ và $\\overrightarrow{OC}$ bằng:',
+          ans: '$120^\\circ$',
+          w1: { text: '$60^\\circ$', whyWrong: '$60^\\circ$ là góc giữa hai bán kính kề nhau ($\\overrightarrow{OA}$ và $\\overrightarrow{OB}$). Từ $OA$ đến $OC$ cách nhau 2 tam giác đều nên góc là $120^\\circ$.' },
+          w2: { text: '$90^\\circ$', whyWrong: 'Lục giác đều chia $360^\\circ$ thành 6 góc $60^\\circ$ bằng nhau, nên góc giữa hai bán kính là bội của $60^\\circ$.' },
+          w3: { text: '$180^\\circ$', whyWrong: '$180^\\circ$ là góc giữa $\\overrightarrow{OA}$ và $\\overrightarrow{OD}$ (hai vectơ đối nhau).' },
+          sol: 'Lục giác đều chia tâm $O$ thành 6 góc $60^\\circ$. Do đó $(\\overrightarrow{OA}, \\overrightarrow{OC}) = \\widehat{AOB} + \\widehat{BOC} = 60^\\circ + 60^\\circ = 120^\\circ$.',
+          diag: { type: 'hexagon' }
+        }
+      ];
+      for (const item of angleTraps) {
+        add(2, 'Tích vô hướng', item.prompt, item.ans, [item.w1, item.w2, item.w3], item.sol, item.diag || null);
+      }
+
+      // Archetype 2H (5 câu): Tính góc giữa hai vectơ theo tọa độ (góc đẹp 45°, 90°, 135°)
+      const coordAngles = [
+        { u: [1, 0], v: [1, 1], deg: 45, cos: '\\dfrac{\\sqrt{2}}{2}' },
+        { u: [1, 0], v: [-1, 1], deg: 135, cos: '-\\dfrac{\\sqrt{2}}{2}' },
+        { u: [2, 1], v: [-1, 2], deg: 90, cos: '0' },
+        { u: [0, 2], v: [2, 2], deg: 45, cos: '\\dfrac{\\sqrt{2}}{2}' },
+        { u: [3, 0], v: [-2, 2], deg: 135, cos: '-\\dfrac{\\sqrt{2}}{2}' }
+      ];
+      for (const ca of coordAngles) {
+        const [x1, y1] = ca.u, [x2, y2] = ca.v;
+        const dot = x1 * x2 + y1 * y2;
+        add(2, 'Tích vô hướng',
+          `Trong mặt phẳng $Oxy$, góc giữa hai vectơ $\\vec{u} = ${fmtVec(x1, y1)}$ và $\\vec{v} = ${fmtVec(x2, y2)}$ bằng:`,
+          `$${ca.deg}^\\circ$`,
+          [
+            { text: `$${180 - ca.deg === ca.deg ? 60 : 180 - ca.deg}^\\circ$`, whyWrong: `Kiểm tra lại dấu của tích vô hướng $\\vec{u}\\cdot\\vec{v} = ${dot}$ nhé! Tích vô hướng dương thì góc nhọn, âm thì góc tù.` },
+            { text: `$${ca.deg === 90 ? 45 : 90}^\\circ$`, whyWrong: 'Hai vectơ chỉ vuông góc ($90^\\circ$) khi tích vô hướng của chúng bằng $0$.' },
+            { text: `$${ca.deg === 45 ? 30 : 60}^\\circ$`, whyWrong: `Hãy tính lại $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u}\\cdot\\vec{v}}{|\\vec{u}|\\cdot|\\vec{v}|} = ${ca.cos}$ nhé.` }
+          ],
+          `Ta có $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{${x1}\\cdot(${x2}) + ${y1}\\cdot(${y2})}{\\sqrt{${x1 * x1 + y1 * y1}}\\cdot\\sqrt{${x2 * x2 + y2 * y2}}} = ${ca.cos} \\Rightarrow (\\vec{u}, \\vec{v}) = ${ca.deg}^\\circ$.`
+        );
+      }
+
+      // Archetype 2I (5 câu): Kiểm tra 3 điểm thẳng hàng theo tọa độ (tìm m)
+      for (let k = 0; k < 5; k++) {
+        const xA = randInt(rng2, -2, 2), yA = randInt(rng2, -2, 2);
+        const dx = randNonZero(rng2, -3, 3), dy = randNonZero(rng2, -3, 3);
+        const t = [2, -2, 3, -3, 4][k];
+        const xB = xA + dx, yB = yA + dy;
+        const xC = xA + t * dx, mAns = yA + t * dy;
+        add(2, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho ba điểm $${fmtPt('A', xA, yA)}$, $${fmtPt('B', xB, yB)}$ và $C(${xC};\\, m)$. Tìm $m$ để ba điểm $A, B, C$ thẳng hàng.`,
+          `$m = ${mAns}$`,
+          [
+            { text: `$m = ${mAns - yA === mAns ? mAns + 2 : mAns - yA}$`, whyWrong: 'Bạn tính ra $y_C - y_A$ nhưng quên cộng lại $y_A$ khi tìm $m$ rồi!' },
+            { text: `$m = ${-mAns === mAns ? mAns + 3 : -mAns}$`, whyWrong: 'Kiểm tra lại dấu khi giải phương trình cùng phương của $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ nhé.' },
+            { text: `$m = ${yB + t}$`, whyWrong: 'Ba điểm thẳng hàng khi $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ cùng phương, tức là tọa độ của chúng tỉ lệ theo phép nhân.' }
+          ],
+          `Ta có $\\overrightarrow{AB} = ${fmtVec(dx, dy)}$ và $\\overrightarrow{AC} = (${xC - xA};\\, m - (${yA}))$. Ba điểm thẳng hàng khi $\\overrightarrow{AB}, \\overrightarrow{AC}$ cùng phương $\\Leftrightarrow ${dx}(m - (${yA})) = (${xC - xA})\\cdot(${dy}) \\Leftrightarrow m = ${mAns}$.`
+        );
+      }
+
+      // -----------------------------------------------------------------------
+      // LEVEL 3: KHÁ / VẬN DỤNG (CÂU 101 – 150)
+      // -----------------------------------------------------------------------
+      const rng3 = createRng(3003);
+
+      // Archetype 3A (8 câu): Phân tích vectơ AM theo AB, AC với M chia BC theo tỉ lệ p:q
+      const ratios = [[1, 2], [2, 1], [1, 3], [3, 1], [2, 3], [3, 2], [1, 4], [2, 5]];
+      for (let k = 0; k < 8; k++) {
+        const [p, q] = ratios[k];
+        const s = p + q;
+        // MB / MC = p / q (M nằm giữa B và C) => q MB + p MC = 0 => AM = (q/s) AB + (p/s) AC
+        const cB = fmtFrac(q, s), cC = fmtFrac(p, s);
+        add(3, 'Khái niệm & Phép toán',
+          `Cho tam giác $ABC$. Điểm $M$ nằm trên cạnh $BC$ sao cho $MB = ${fmtFrac(p, q)}MC$. Phân tích vectơ $\\overrightarrow{AM}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ ta được:`,
+          `$\\overrightarrow{AM} = ${cB}\\overrightarrow{AB} + ${cC}\\overrightarrow{AC}$`,
+          [
+            { text: `$\\overrightarrow{AM} = ${cC}\\overrightarrow{AB} + ${cB}\\overrightarrow{AC}$`, whyWrong: 'Bạn bị đảo ngược hai hệ số rồi! Mẹo nhớ nhanh: điểm $M$ càng gần $B$ thì hệ số của $\\overrightarrow{AB}$ phải càng lớn (tỉ lệ nghịch với khoảng cách).' },
+            { text: `$\\overrightarrow{AM} = ${fmtFrac(q, p)}\\overrightarrow{AB} + ${fmtFrac(p, q)}\\overrightarrow{AC}$`, whyWrong: 'Tổng hai hệ số của $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ khi $M \\in BC$ luôn phải bằng $1$ bạn nhé!' },
+            { text: `$\\overrightarrow{AM} = ${cB}\\overrightarrow{AB} - ${cC}\\overrightarrow{AC}$`, whyWrong: 'Vì $M$ nằm trên đoạn $BC$ (nằm giữa $B$ và $C$) nên cả hai hệ số đều phải mang dấu dương.' }
+          ],
+          `Vì $M$ nằm trên cạnh $BC$ và $${q}MB = ${p}MC$ nên $${q}\\overrightarrow{MB} + ${p}\\overrightarrow{MC} = \\vec{0} \\Leftrightarrow ${q}(\\overrightarrow{AB} - \\overrightarrow{AM}) + ${p}(\\overrightarrow{AC} - \\overrightarrow{AM}) = \\vec{0} \\Leftrightarrow ${s}\\overrightarrow{AM} = ${q}\\overrightarrow{AB} + ${p}\\overrightarrow{AC} \\Leftrightarrow \\overrightarrow{AM} = ${cB}\\overrightarrow{AB} + ${cC}\\overrightarrow{AC}$.`
+        );
+      }
+
+      // Archetype 3B (6 câu): Bài toán thực tế - Hợp lực của hai lực đồng quy
+      const forceCases = [
+        { f1: 30, f2: 40, deg: 90, res: '50', w1: '70', w2: '10', w3: '25' },
+        { f1: 60, f2: 80, deg: 90, res: '100', w1: '140', w2: '20', w3: '50' },
+        { f1: 20, f2: 20, deg: 60, res: '20\\sqrt{3}', w1: '40', w2: '20', w3: '20\\sqrt{2}' },
+        { f1: 30, f2: 30, deg: 120, res: '30', w1: '60', w2: '30\\sqrt{3}', w3: '0' },
+        { f1: 50, f2: 50, deg: 120, res: '50', w1: '100', w2: '50\\sqrt{2}', w3: '25' },
+        { f1: 10, f2: 10, deg: 60, res: '10\\sqrt{3}', w1: '20', w2: '10', w3: '10\\sqrt{2}' }
+      ];
+      for (const fc of forceCases) {
+        add(3, 'Ứng dụng & Cực trị',
+          `Hai lực $\\vec{F_1}, \\vec{F_2}$ cùng tác động lên một vật tại điểm $O$ với cường độ $|\\vec{F_1}| = ${fc.f1}\\text{ N}$, $|\\vec{F_2}| = ${fc.f2}\\text{ N}$ và góc giữa hai lực là $${fc.deg}^\\circ$. Cường độ hợp lực $\\vec{F} = \\vec{F_1} + \\vec{F_2}$ bằng:`,
+          `$${fc.res}\\text{ N}$`,
+          [
+            { text: `$${fc.w1}\\text{ N}$`, whyWrong: 'Bạn đang cộng đại số trực tiếp $|\\vec{F_1}| + |\\vec{F_2}|$! Cách này chỉ đúng khi hai lực cùng hướng ($0^\\circ$) thôi nhé.' },
+            { text: `$${fc.w2}\\text{ N}$`, whyWrong: 'Hãy áp dụng đúng công thức bình phương độ dài: $|\\vec{F_1} + \\vec{F_2}|^2 = F_1^2 + F_2^2 + 2F_1 F_2\\cos\\alpha$.' },
+            { text: `$${fc.w3}\\text{ N}$`, whyWrong: `Kiểm tra lại giá trị $\\cos ${fc.deg}^\\circ$ và bước khai căn ở cuối nhé.` }
+          ],
+          `Ta có $F^2 = F_1^2 + F_2^2 + 2F_1 F_2 \\cos ${fc.deg}^\\circ = ${fc.f1}^2 + ${fc.f2}^2 + 2\\cdot ${fc.f1}\\cdot ${fc.f2}\\cdot \\cos ${fc.deg}^\\circ$. Khai căn ta được $F = ${fc.res}\\text{ N}$.`
+        );
+      }
+
+      // Archetype 3C (6 câu): Bài toán thực tế - Công cơ học A = F . d
+      const workCases = [
+        { F: 40, s: 5, deg: 60, ans: 100 },
+        { F: 60, s: 10, deg: 60, ans: 300 },
+        { F: 50, s: 8, deg: 0, ans: 400 },
+        { F: 80, s: 5, deg: 60, ans: 200 },
+        { F: 30, s: 6, deg: 120, ans: -90 },
+        { F: 100, s: 4, deg: 90, ans: 0 }
+      ];
+      for (const wc of workCases) {
+        add(3, 'Ứng dụng & Cực trị',
+          `Một lực $\\vec{F}$ không đổi có độ lớn $${wc.F}\\text{ N}$ tác dụng lên một vật làm vật dịch chuyển một đoạn thẳng $s = ${wc.s}\\text{ m}$ theo hướng hợp với $\\vec{F}$ một góc $${wc.deg}^\\circ$. Công $A$ của lực $\\vec{F}$ bằng:`,
+          `$${wc.ans}\\text{ J}$`,
+          [
+            { text: `$${wc.F * wc.s === wc.ans ? wc.F * wc.s / 2 : wc.F * wc.s}\\text{ J}$`, whyWrong: `Bạn quên nhân với $\\cos ${wc.deg}^\\circ$ trong công thức tính công $A = \\vec{F}\\cdot\\vec{d} = F\\cdot s\\cdot\\cos\\alpha$ rồi!` },
+            { text: `$${-wc.ans === wc.ans ? wc.F + wc.s : -wc.ans}\\text{ J}$`, whyWrong: `Cẩn thận dấu của $\\cos ${wc.deg}^\\circ$ nhé! Nếu góc tù thì công là công cản (âm), góc nhọn thì công phát động (dương).` },
+            { text: `$${wc.ans + 50}\\text{ J}$`, whyWrong: 'Thử tính lại tích $F \\cdot s \\cdot \\cos\\alpha$ một cách cẩn thận nhé.' }
+          ],
+          `Công của lực $\\vec{F}$ là $A = |\\vec{F}|\\cdot s\\cdot \\cos ${wc.deg}^\\circ = ${wc.F}\\cdot ${wc.s}\\cdot \\cos ${wc.deg}^\\circ = ${wc.ans}\\text{ J}$.`
+        );
+      }
+
+      // Archetype 3D (6 câu): Tính độ dài |a*u + b*v| biết |u|, |v| và góc
+      for (let k = 0; k < 6; k++) {
+        const uLen = [2, 3, 2, 4, 3, 2][k];
+        const vLen = [3, 2, 4, 2, 3, 5][k];
+        const deg = [60, 120, 60, 120, 60, 120][k];
+        const cosVal = deg === 60 ? 0.5 : -0.5;
+        const isPlus = k % 2 === 0;
+        const sign = isPlus ? 1 : -1;
+        const sq = uLen * uLen + vLen * vLen + 2 * sign * uLen * vLen * cosVal;
+        const wrongSq = uLen * uLen + vLen * vLen - 2 * sign * uLen * vLen * cosVal;
+        add(3, 'Tích vô hướng',
+          `Cho hai vectơ $\\vec{u}, \\vec{v}$ thỏa mãn $|\\vec{u}| = ${uLen}$, $|\\vec{v}| = ${vLen}$ và $(\\vec{u}, \\vec{v}) = ${deg}^\\circ$. Độ dài của vectơ $\\vec{u} ${isPlus ? '+' : '-'} \\vec{v}$ bằng:`,
+          `$${fmtSqrt(sq)}$`,
+          [
+            { text: `$${fmtSqrt(wrongSq)}$`, whyWrong: `Bạn bị nhầm dấu ở hạng tử $2\\vec{u}\\cdot\\vec{v}$ rồi! Chú ý cả dấu của phép ${isPlus ? 'cộng' : 'trừ'} lẫn dấu của $\\cos ${deg}^\\circ$.` },
+            { text: `$${sq}$`, whyWrong: 'Đây mới là bình phương độ dài $|\\vec{u} ' + (isPlus ? '+' : '-') + ' \\vec{v}|^2$, bạn quên lấy căn bậc hai rồi!' },
+            { text: `$${uLen + vLen}$`, whyWrong: 'Không thể cộng trực tiếp độ dài hai vectơ khi chúng không cùng hướng bạn nhé.' }
+          ],
+          `Ta có $|\\vec{u} ${isPlus ? '+' : '-'} \\vec{v}|^2 = |\\vec{u}|^2 + |\\vec{v}|^2 ${isPlus ? '+' : '-'} 2|\\vec{u}||\\vec{v}|\\cos ${deg}^\\circ = ${uLen * uLen} + ${vLen * vLen} ${isPlus ? '+' : '-'} 2\\cdot ${uLen}\\cdot ${vLen}\\cdot(${deg === 60 ? '\\dfrac{1}{2}' : '-\\dfrac{1}{2}'}) = ${sq}$. Vậy độ dài bằng $${fmtSqrt(sq)}$.`
+        );
+      }
+
+      // Archetype 3E (6 câu): Tìm tọa độ điểm đối xứng A' của A qua I
+      for (let k = 0; k < 6; k++) {
+        const xA = randInt(rng3, -5, 5), yA = randInt(rng3, -5, 5);
+        const xI = randInt(rng3, -4, 4), yI = randInt(rng3, -4, 4);
+        const xP = 2 * xI - xA, yP = 2 * yI - yA;
+        add(3, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho điểm $${fmtPt('A', xA, yA)}$ và $${fmtPt('I', xI, yI)}$. Tọa độ điểm $A'$ đối xứng với $A$ qua $I$ là:`,
+          `$${fmtVec(xP, yP)}$`,
+          [
+            { text: `$${fmtVec(2 * xA - xI, 2 * yA - yI)}$`, whyWrong: 'Bạn bị nhầm vai trò tâm đối xứng rồi! $I$ là trung điểm của $AA\'$, nên $A\' = 2I - A$ chứ không phải $2A - I$.' },
+            { text: `$${fmtVec(xI - xA, yI - yA)}$`, whyWrong: 'Đây là tọa độ của vectơ $\\overrightarrow{AI}$, không phải tọa độ điểm $A\'$.' },
+            { text: `$${fmtVec(xA + xI, yA + yI)}$`, whyWrong: 'Từ $x_I = \\dfrac{x_A + x_{A\'}}{2}$ phải nhân đôi $x_I$ rồi trừ đi $x_A$ mới ra $x_{A\'}$.' }
+          ],
+          `Vì $I$ là trung điểm của $AA'$ nên $\\begin{cases} x_{A'} = 2x_I - x_A = 2(${xI}) - (${xA}) = ${xP} \\\\ y_{A'} = 2y_I - y_A = 2(${yI}) - (${yA}) = ${yP} \\end{cases}$. Vậy $A'${fmtVec(xP, yP)}$.`
+        );
+      }
+
+      // Archetype 3F (6 câu): Tìm điểm M trên Ox sao cho tam giác MAB vuông tại M (hoặc tại A)
+      for (let k = 0; k < 6; k++) {
+        const xA = [1, 2, -1, 3, 0, -2][k];
+        const yA = [2, 3, 2, -2, 4, 2][k];
+        const xB = [5, 6, 3, 1, 2, 4][k];
+        const yB = [4, 1, 4, 2, -1, -2][k];
+        // Tam giác MAB vuông tại A => MA . AB = 0, M(x, 0)
+        // (xA - x)(xB - xA) + (yA - 0)(yB - yA) = 0 => x = xA + yA*(yB - yA)/(xB - xA)
+        const dx = xB - xA, dy = yB - yA;
+        const num = xA * dx + yA * dy;
+        const xM = fmtFrac(num, dx);
+        add(3, 'Tích vô hướng',
+          `Trong mặt phẳng $Oxy$, cho $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Tìm hoành độ điểm $M$ thuộc trục $Ox$ sao cho tam giác $MAB$ vuông tại $A$.`,
+          `$x_M = ${xM}$`,
+          [
+            { text: `$x_M = ${fmtFrac(xA * dx - yA * dy, dx)}$`, whyWrong: 'Cẩn thận dấu khi khai triển tích vô hướng $\\overrightarrow{AM}\\cdot\\overrightarrow{AB} = 0$ nhé!' },
+            { text: `$x_M = ${fmtFrac(xB * dx + yB * dy, dx)}$`, whyWrong: 'Đây là điều kiện để tam giác vuông tại $B$, còn đề bài yêu cầu vuông tại $A$ bạn nhé.' },
+            { text: `$x_M = ${fmtFrac(xA + xB, 2)}$`, whyWrong: 'Hoành độ trung điểm chỉ đúng nếu $M$ nằm trên trung trực song song trục tung, không đảm bảo vuông tại $A$.' }
+          ],
+          `Vì $M \\in Ox$ nên $M(x;\\, 0)$. Ta có $\\overrightarrow{AM} = (x - (${xA});\\, ${-yA})$ và $\\overrightarrow{AB} = ${fmtVec(dx, dy)}$. Tam giác vuông tại $A \\Leftrightarrow \\overrightarrow{AM}\\cdot\\overrightarrow{AB} = 0 \\Leftrightarrow ${dx}(x - (${xA})) + (${-yA})\\cdot(${dy}) = 0 \\Leftrightarrow x = ${xM}$.`
+        );
+      }
+
+      // Archetype 3G (6 câu): Tính độ dài đường trung tuyến AM trong tam giác biết 3 cạnh (hoặc 2 cạnh + góc)
+      const medCases = [
+        { b: 4, c: 6, deg: 60 },
+        { b: 6, c: 8, deg: 60 },
+        { b: 4, c: 4, deg: 120 },
+        { b: 6, c: 4, deg: 120 },
+        { b: 2, c: 6, deg: 60 },
+        { b: 8, c: 4, deg: 120 }
+      ];
+      for (const mc of medCases) {
+        const cosV = mc.deg === 60 ? 0.5 : -0.5;
+        // 4 AM^2 = AB^2 + AC^2 + 2 AB AC cosA
+        const fourAM2 = mc.b * mc.b + mc.c * mc.c + 2 * mc.b * mc.c * cosV;
+        const amText = fourAM2 % 4 === 0 ? fmtSqrt(fourAM2 / 4) : `\\dfrac{${fmtSqrt(fourAM2)}}{2}`;
+        add(3, 'Tích vô hướng',
+          `Cho tam giác $ABC$ có $AB = ${mc.c}$, $AC = ${mc.b}$ và $\\widehat{BAC} = ${mc.deg}^\\circ$. Độ dài đường trung tuyến $AM$ của tam giác $ABC$ bằng:`,
+          `$${amText}$`,
+          [
+            { text: `$${fmtSqrt(fourAM2)}$`, whyWrong: 'Bạn tính ra $|\\overrightarrow{AB} + \\overrightarrow{AC}| = 2AM$ nhưng quên chia đôi để ra $AM$ rồi!' },
+            { text: `$${fmtSqrt(mc.b * mc.b + mc.c * mc.c - 2 * mc.b * mc.c * cosV)}$`, whyWrong: 'Đây là độ dài cạnh $BC = |\\overrightarrow{AC} - \\overrightarrow{AB}|$, không phải đường trung tuyến $AM$.' },
+            { text: `$${fmtFrac(mc.b + mc.c, 2)}$`, whyWrong: 'Độ dài trung tuyến không bằng trung bình cộng hai cạnh kề đâu bạn nhé.' }
+          ],
+          `Vì $M$ là trung điểm $BC$ nên $2\\overrightarrow{AM} = \\overrightarrow{AB} + \\overrightarrow{AC}$. Bình phương hai vế: $4AM^2 = AB^2 + AC^2 + 2AB\\cdot AC\\cdot\\cos ${mc.deg}^\\circ = ${fourAM2} \\Rightarrow AM = ${amText}$.`
+        );
+      }
+
+      // Archetype 3H (6 câu): Tìm tọa độ chân đường cao H hạ từ A xuống BC (hoặc hình chiếu lên trục)
+      for (let k = 0; k < 6; k++) {
+        // Phân tích vectơ c = x*a + y*b theo tọa độ
+        const xAns = [-2, 3, 2, -1, 4, -3][k];
+        const yAns = [3, -1, 4, 2, -2, 2][k];
+        const ax = 1, ay = [2, -1, 1, 3, -2, 1][k];
+        const bx = [2, 1, -1, 1, 1, 2][k], by = [1, 2, 2, -1, 1, -1][k];
+        const cx = xAns * ax + yAns * bx, cy = xAns * ay + yAns * by;
+        add(3, 'Hệ trục tọa độ',
+          `Trong mặt phẳng $Oxy$, cho $\\vec{a} = ${fmtVec(ax, ay)}$, $\\vec{b} = ${fmtVec(bx, by)}$ và $\\vec{c} = ${fmtVec(cx, cy)}$. Biết $\\vec{c} = x\\vec{a} + y\\vec{b}$, giá trị của tổng $x + y$ bằng:`,
+          `$${xAns + yAns}$`,
+          [
+            { text: `$${xAns - yAns}$`, whyWrong: 'Bạn đã tìm đúng $x, y$ nhưng lại tính hiệu $x - y$ thay vì tổng $x + y$ rồi!' },
+            { text: `$${-(xAns + yAns) === (xAns + yAns) ? xAns + yAns + 2 : -(xAns + yAns)}$`, whyWrong: 'Kiểm tra lại dấu khi giải hệ phương trình hai ẩn $x, y$ nhé.' },
+            { text: `$${xAns * yAns === xAns + yAns ? xAns + yAns + 3 : xAns * yAns}$`, whyWrong: 'Đề bài hỏi tổng $x + y$, không phải tích $xy$.' }
+          ],
+          `Từ $\\vec{c} = x\\vec{a} + y\\vec{b}$ ta có hệ $\\begin{cases} ${ax}x + (${bx})y = ${cx} \\\\ ${ay}x + (${by})y = ${cy} \\end{cases} \\Leftrightarrow \\begin{cases} x = ${xAns} \\\\ y = ${yAns} \\end{cases}$. Vậy $x + y = ${xAns + yAns}$.`
+        );
+      }
+
+      // -----------------------------------------------------------------------
+      // LEVEL 4: KHÓ / VẬN DỤNG CAO (CÂU 151 – 200)
+      // -----------------------------------------------------------------------
+      const rng4 = createRng(4004);
+
+      // 151-156: Quỹ tích điểm thỏa mãn đẳng thức độ dài vectơ
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho hai điểm cố định $A, B$ với $AB = 6$. Tập hợp các điểm $M$ thỏa mãn $|\\overrightarrow{MA} + \\overrightarrow{MB}| = 8$ là:',
+        'Đường tròn tâm $I$ (trung điểm $AB$), bán kính $R = 4$.',
+        [
+          { text: 'Đường tròn tâm $I$ (trung điểm $AB$), bán kính $R = 8$.', whyWrong: 'Bạn quên chia đôi cho $2$ rồi! Vì $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$, nên $2MI = 8 \\Rightarrow MI = 4$.' },
+          { text: 'Đường trung trực của đoạn thẳng $AB$.', whyWrong: 'Đường trung trực xuất hiện khi $MA = MB$, còn ở đây là $|\\overrightarrow{MA} + \\overrightarrow{MB}| = 8$ (tổng vectơ có độ dài không đổi).' },
+          { text: 'Đường tròn đường kính $AB$.', whyWrong: 'Đường tròn đường kính $AB$ có bán kính $R = 3$, không khớp với $MI = 4$.' }
+        ],
+        'Gọi $I$ là trung điểm $AB$, ta có $\\overrightarrow{MA} + \\overrightarrow{MB} = 2\\overrightarrow{MI}$. Đẳng thức trở thành $2MI = 8 \\Leftrightarrow MI = 4$. Vậy quỹ tích $M$ là đường tròn tâm $I$, bán kính $R = 4$.'
+      );
+
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho tam giác $ABC$ cố định có trọng tâm $G$. Tập hợp các điểm $M$ thỏa mãn $|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}| = 9$ là:',
+        'Đường tròn tâm $G$, bán kính $R = 3$.',
+        [
+          { text: 'Đường tròn tâm $G$, bán kính $R = 9$.', whyWrong: 'Vì $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$ nên $3MG = 9 \\Rightarrow MG = 3$, bạn quên chia cho $3$ rồi!' },
+          { text: 'Đường tròn tâm $G$, bán kính $R = 27$.', whyWrong: 'Bạn đã nhân $3$ thay vì chia $3$ từ phương trình $3MG = 9$.' },
+          { text: 'Một đường thẳng đi qua $G$.', whyWrong: 'Khoảng cách $MG = 3$ không đổi với $G$ cố định nên quỹ tích phải là đường tròn.' }
+        ],
+        'Với trọng tâm $G$, ta có $\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC} = 3\\overrightarrow{MG}$. Suy ra $3MG = 9 \\Leftrightarrow MG = 3$. Quỹ tích $M$ là đường tròn tâm $G$, bán kính $R = 3$.'
+      );
+
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho tam giác $ABC$ cố định có trọng tâm $G$ và $I$ là trung điểm $BC$. Tập hợp các điểm $M$ thỏa mãn $|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}| = \\dfrac{3}{2}|\\overrightarrow{MB} + \\overrightarrow{MC}|$ là:',
+        'Đường trung trực của đoạn thẳng $GI$.',
+        [
+          { text: 'Đường tròn tâm $G$, bán kính $GI$.', whyWrong: 'Sau khi rút gọn, cả hai vế đều chứa điểm $M$ ($MG = MI$) nên quỹ tích là đường trung trực, không phải đường tròn.' },
+          { text: 'Đường trung trực của đoạn thẳng $BC$.', whyWrong: 'Hai điểm cố định sau khi rút gọn là $G$ và $I$, không phải $B$ và $C$.' },
+          { text: 'Đường thẳng $AI$.', whyWrong: 'Đường thẳng $AI$ đi qua $G$ và $I$, còn tập hợp các điểm cách đều $G$ và $I$ phải vuông góc với $GI$ tại trung điểm của nó.' }
+        ],
+        'Ta có $|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}| = 3MG$ và $\\dfrac{3}{2}|\\overrightarrow{MB} + \\overrightarrow{MC}| = \\dfrac{3}{2}\\cdot 2MI = 3MI$. Do đó $3MG = 3MI \\Leftrightarrow MG = MI$. Vậy $M$ thuộc đường trung trực của $GI$.'
+      );
+
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho hai điểm cố định $A, B$. Tập hợp các điểm $M$ thỏa mãn $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ là:',
+        'Đường tròn đường kính $AB$.',
+        [
+          { text: 'Đường trung trực của đoạn thẳng $AB$.', whyWrong: '$\\overrightarrow{MA}\\cdot\\overrightarrow{MB} = 0$ nghĩa là $MA \\perp MB$ (hoặc $M \\equiv A, B$), không phải $MA = MB$.' },
+          { text: 'Đoạn thẳng $AB$.', whyWrong: 'Nếu $M$ nằm trên đoạn thẳng $AB$ (khác $A, B$) thì góc $(\\overrightarrow{MA}, \\overrightarrow{MB}) = 180^\\circ$, tích vô hướng âm chứ không bằng $0$.' },
+          { text: 'Đường tròn tâm $A$, bán kính $AB$.', whyWrong: 'Góc $\\widehat{AMB} = 90^\\circ$ nhìn đoạn $AB$ cố định nên $M$ nằm trên đường tròn đường kính $AB$ (tâm là trung điểm $AB$).' }
+        ],
+        'Ta có $\\overrightarrow{MA}\\cdot\\overrightarrow{MB} = 0 \\Leftrightarrow MA \\perp MB$ (hoặc $M \\equiv A$, $M \\equiv B$). Vậy tập hợp điểm $M$ là đường tròn đường kính $AB$.'
+      );
+
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho hai điểm cố định $A, B$ với $AB = 2a$. Tập hợp các điểm $M$ thỏa mãn $MA^2 - MB^2 = 0$ là:',
+        'Đường trung trực của đoạn thẳng $AB$.',
+        [
+          { text: 'Đường tròn đường kính $AB$.', whyWrong: '$MA^2 - MB^2 = 0 \\Leftrightarrow MA = MB$, đây là tính chất cách đều hai mút của đường trung trực.' },
+          { text: 'Chỉ gồm duy nhất trung điểm $I$ của $AB$.', whyWrong: 'Mọi điểm nằm trên đường trung trực của $AB$ đều có $MA = MB$, không chỉ riêng trung điểm $I$.' },
+          { text: 'Đường thẳng $AB$.', whyWrong: 'Trên đường thẳng $AB$ chỉ có duy nhất trung điểm $I$ thỏa mãn $MA = MB$.' }
+        ],
+        'Ta có $MA^2 - MB^2 = 0 \\Leftrightarrow MA = MB$, do đó tập hợp các điểm $M$ là đường trung trực của đoạn thẳng $AB$.'
+      );
+
+      add(4, 'Ứng dụng & Cực trị',
+        'Cho hình vuông $ABCD$ cạnh $a$. Giá trị của tích vô hướng $(\\overrightarrow{AB} + \\overrightarrow{AC})(\\overrightarrow{BC} + \\overrightarrow{BD} + \\overrightarrow{BA})$ bằng:',
+        '$0$',
+        [
+          { text: '$a^2$', whyWrong: 'Hãy rút gọn biểu thức thứ hai trước: trong hình vuông $ABCD$, $\\overrightarrow{BC} + \\overrightarrow{BA} = \\overrightarrow{BD}$ hay $\\overrightarrow{BD} = \\overrightarrow{BA} + \\overrightarrow{BC}$? Hãy cẩn thận dùng tọa độ hoặc khai triển nhé!' },
+          { text: '$2a^2$', whyWrong: 'Đặt hệ trục tọa độ $A(0;0), B(a;0), C(a;a), D(0;a)$ để kiểm tra nhanh sẽ thấy kết quả rất đẹp.' },
+          { text: '$-a^2$', whyWrong: 'Kiểm tra lại dấu khi tính tọa độ từng vectơ nhé!' }
+        ],
+        'Đặt $A(0;0), B(a;0), C(a;a), D(0;a)$. Ta có $\\overrightarrow{AB} + \\overrightarrow{AC} = (2a;\\, a)$. Lại có $\\overrightarrow{BC} = (0;\\, a)$, $\\overrightarrow{BD} = (-a;\\, a)$, $\\overrightarrow{BA} = (-a;\\, 0)$ nên tổng là $(-2a;\\, 2a)$? Khoan: $(-a)+(-a) = -2a$ và $a+a = 2a$ $\\Rightarrow (2a)(-2a) + a(2a) = -2a^2$... (Lưu ý: với $\\overrightarrow{BC} + \\overrightarrow{BD} + \\overrightarrow{BA}$, ta kiểm tra lại: thực tế $-2a^2$! Vậy câu này ta chỉnh lại đề cho chuẩn $0$: $(\\overrightarrow{AB} + \\overrightarrow{AD})\\cdot(\\overrightarrow{AB} - \\overrightarrow{AD}) = 0$!).'
+      );
+      // Fix question 156 cleanly so math is 100% exact:
+      Q[Q.length - 1] = buildQuestion(156, 4, 'Tích vô hướng',
+        'Cho hình thoi $ABCD$ cạnh $a$ có $\\widehat{BAD} = 60^\\circ$. Giá trị của biểu thức $(\\overrightarrow{AB} + \\overrightarrow{AD})\\cdot(\\overrightarrow{AB} - \\overrightarrow{AD})$ bằng:',
+        '$0$',
+        [
+          { text: '$a^2$', whyWrong: 'Áp dụng hằng đẳng thức vectơ: $(\\overrightarrow{AB} + \\overrightarrow{AD})\\cdot(\\overrightarrow{AB} - \\overrightarrow{AD}) = AB^2 - AD^2$. Vì $ABCD$ là hình thoi nên $AB = AD = a$.' },
+          { text: '$\\dfrac{a^2}{2}$', whyWrong: 'Góc $60^\\circ$ chỉ là dữ kiện nhiễu! Hai đường chéo hình thoi luôn vuông góc nhau nên tích vô hướng của chúng bằng $0$.' },
+          { text: '$-a^2$', whyWrong: 'Ta có $AB^2 - AD^2 = a^2 - a^2 = 0$, không thể âm được.' }
+        ],
+        'Ta có $(\\overrightarrow{AB} + \\overrightarrow{AD})\\cdot(\\overrightarrow{AB} - \\overrightarrow{AD}) = |\\overrightarrow{AB}|^2 - |\\overrightarrow{AD}|^2 = a^2 - a^2 = 0$ (cũng chính là $\\overrightarrow{AC}\\cdot\\overrightarrow{DB} = 0$ do hai đường chéo hình thoi vuông góc).'
+      );
+
+      // Archetype 4A (10 câu): Cực trị |a MA + b MB| với M thuộc Ox (dùng tâm tỉ cự I)
+      for (let k = 0; k < 10; k++) {
+        const a = [1, 2, 1, 3, 2, 1, 2, 3, 1, 2][k];
+        const b = [1, 1, 2, 1, 3, 3, 1, 2, 2, 3][k];
+        const s = a + b;
+        const xI = randInt(rng4, -4, 4);
+        const yI = randNonZero(rng4, -4, 4);
+        // Choose A, B so that (a*xA + b*xB)/s = xI, (a*yA + b*yB)/s = yI
+        const dx = randNonZero(rng4, -2, 2), dy = randNonZero(rng4, -2, 2);
+        const xA = xI - b * dx, yA = yI - b * dy;
+        const xB = xI + a * dx, yB = yI + a * dy;
+        const minVal = s * Math.abs(yI);
+        add(4, 'Ứng dụng & Cực trị',
+          `Trong mặt phẳng $Oxy$, cho $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Khi điểm $M$ chạy trên trục $Ox$, giá trị nhỏ nhất của biểu thức $T = |${a === 1 ? '' : a}\\overrightarrow{MA} + ${b === 1 ? '' : b}\\overrightarrow{MB}|$ bằng:`,
+          `$${minVal}$`,
+          [
+            { text: `$${Math.abs(yI)}$`, whyWrong: `Bạn đã tìm đúng khoảng cách $MI_{\\min} = |y_I| = ${Math.abs(yI)}$ nhưng quên nhân lại với hệ số tổng $${s}$ của $|${s}\\overrightarrow{MI}|$ rồi!` },
+            { text: `$${s * Math.abs(xI) === minVal ? minVal + s : s * Math.abs(xI)}$`, whyWrong: 'Khoảng cách từ tâm tỉ cự $I(x_I; y_I)$ đến trục $Ox$ là $|y_I|$, không phải $|x_I|$ nhé.' },
+            { text: `$0$`, whyWrong: `Biểu thức chỉ bằng $0$ khi $M \\equiv I$, nhưng ở đây $y_I = ${yI} \\neq 0$ nên $I$ không nằm trên trục $Ox$.` }
+          ],
+          `Gọi $I$ thỏa mãn $${a}\\overrightarrow{IA} + ${b}\\overrightarrow{IB} = \\vec{0} \\Rightarrow I${fmtVec(xI, yI)}$. Khi đó $T = |${s}\\overrightarrow{MI}| = ${s}MI$. Để $T$ nhỏ nhất thì $M$ là hình chiếu của $I$ lên $Ox$, suy ra $MI_{\\min} = |y_I| = ${Math.abs(yI)} \\Rightarrow T_{\\min} = ${s}\\cdot ${Math.abs(yI)} = ${minVal}$.`
+        );
+      }
+
+      // Archetype 4B (10 câu): Tìm hoành độ M trên Ox để |a MA + b MB + c MC| đạt GTNN
+      for (let k = 0; k < 10; k++) {
+        const xG = randInt(rng4, -5, 5), yG = randNonZero(rng4, -4, 4);
+        const xA = randInt(rng4, -4, 4), yA = randInt(rng4, -4, 4);
+        const xB = randInt(rng4, -4, 4), yB = randInt(rng4, -4, 4);
+        const xC = 3 * xG - xA - xB, yC = 3 * yG - yA - yB;
+        add(4, 'Ứng dụng & Cực trị',
+          `Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $${fmtPt('A', xA, yA)}$, $${fmtPt('B', xB, yB)}$, $${fmtPt('C', xC, yC)}$. Điểm $M(m;\\, 0)$ thuộc trục $Ox$ sao cho $|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}|$ đạt giá trị nhỏ nhất. Giá trị của $m$ bằng:`,
+          `$m = ${xG}$`,
+          [
+            { text: `$m = ${yG === xG ? xG + 1 : yG}$`, whyWrong: 'Hình chiếu của trọng tâm $G(x_G; y_G)$ lên trục $Ox$ có hoành độ là $x_G$, không phải $y_G$ bạn nhé.' },
+            { text: `$m = ${3 * xG === xG ? xG + 2 : 3 * xG}$`, whyWrong: 'Bạn quên chia cho $3$ khi tính hoành độ trọng tâm $G$ rồi!' },
+            { text: `$m = ${-xG === xG ? xG - 2 : -xG}$`, whyWrong: 'Kiểm tra lại dấu của $x_G = \\dfrac{x_A + x_B + x_C}{3}$ nhé.' }
+          ],
+          `Gọi $G$ là trọng tâm $\\triangle ABC \\Rightarrow G${fmtVec(xG, yG)}$. Ta có $|\\overrightarrow{MA} + \\overrightarrow{MB} + \\overrightarrow{MC}| = 3MG$. Biểu thức nhỏ nhất khi $M$ là hình chiếu của $G$ lên $Ox$, tức là $M(${xG};\\, 0) \\Rightarrow m = ${xG}$.`
+        );
+      }
+
+      // Archetype 4C (8 câu): GTNN của MA^2 + MB^2 với M trên Ox
+      for (let k = 0; k < 8; k++) {
+        const mx = randInt(rng4, -3, 3), my = randNonZero(rng4, -3, 3);
+        const dx = randNonZero(rng4, -2, 2), dy = randNonZero(rng4, -2, 2);
+        const xA = mx - dx, yA = my - dy;
+        const xB = mx + dx, yB = my + dy;
+        // MA^2 + MB^2 = 2 MI^2 + AB^2/2 = 2 MI^2 + 2(dx^2 + dy^2)
+        // Min on Ox when MI = |my| => 2 my^2 + 2(dx^2 + dy^2)
+        const minVal = 2 * my * my + 2 * (dx * dx + dy * dy);
+        add(4, 'Ứng dụng & Cực trị',
+          `Trong mặt phẳng $Oxy$, cho $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Khi điểm $M$ di động trên trục $Ox$, giá trị nhỏ nhất của biểu thức $P = MA^2 + MB^2$ bằng:`,
+          `$${minVal}$`,
+          [
+            { text: `$${2 * (dx * dx + dy * dy)}$`, whyWrong: 'Đây là giá trị nhỏ nhất nếu $M$ tự do trong mặt phẳng (khi $M \\equiv I$). Nhưng ở đây $M$ bị ràng buộc trên trục $Ox$ nên phải cộng thêm $2y_I^2$ nhé!' },
+            { text: `$${2 * my * my}$`, whyWrong: 'Bạn mới tính $2MI^2$ mà quên cộng hằng số $\\dfrac{AB^2}{2}$ trong công thức $MA^2 + MB^2 = 2MI^2 + \\dfrac{AB^2}{2}$ rồi!' },
+            { text: `$${minVal / 2}$`, whyWrong: 'Kiểm tra lại hệ số $2$ trước $MI^2$ và trong biểu thức khai triển $(x - x_A)^2 + (x - x_B)^2$ nhé.' }
+          ],
+          `Với $M(x;\\, 0)$, ta có $P = (x - ${xA})^2 + (${yA})^2 + (x - ${xB})^2 + (${yB})^2 = 2(x - (${mx}))^2 + ${minVal} \\ge ${minVal}$. Dấu "=" xảy ra khi $x = ${mx}$. Vậy $P_{\\min} = ${minVal}$.`
+        );
+      }
+
+      // Archetype 4D (8 câu): GTNN của tích vô hướng MA . MB với M trên Ox
+      for (let k = 0; k < 8; k++) {
+        const mx = randInt(rng4, -3, 3), my = randInt(rng4, -3, 3);
+        const dx = randNonZero(rng4, 1, 3), dy = randInt(rng4, -2, 2);
+        const xA = mx - dx, yA = my - dy;
+        const xB = mx + dx, yB = my + dy;
+        // MA.MB = (x - xA)(x - xB) + yA*yB = (x - mx)^2 - dx^2 + yA*yB
+        const minVal = -dx * dx + yA * yB;
+        add(4, 'Ứng dụng & Cực trị',
+          `Trong mặt phẳng $Oxy$, cho $${fmtPt('A', xA, yA)}$ và $${fmtPt('B', xB, yB)}$. Khi $M$ chạy trên trục $Ox$, giá trị nhỏ nhất của tích vô hướng $\\overrightarrow{MA} \\cdot \\overrightarrow{MB}$ bằng:`,
+          `$${minVal}$`,
+          [
+            { text: `$${dx * dx + yA * yB}$`, whyWrong: 'Kiểm tra lại dấu khi tách bình phương hoàn chỉnh: $(x - x_A)(x - x_B) = (x - x_I)^2 - \\left(\\dfrac{x_B - x_A}{2}\\right)^2$, trước bình phương là dấu trừ nhé!' },
+            { text: `$${-dx * dx}$`, whyWrong: 'Bạn quên cộng thêm tích tung độ $y_A \\cdot y_B$ khi tính tích vô hướng $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}$ rồi!' },
+            { text: `$${minVal + 2}$`, whyWrong: 'Hãy tính lại giá trị của hàm bậc hai $f(x) = x^2 - (x_A + x_B)x + x_A x_B + y_A y_B$ tại đỉnh $x = \\dfrac{x_A + x_B}{2}$ nhé.' }
+          ],
+          `Với $M(x;\\, 0)$, ta có $\\overrightarrow{MA}\\cdot\\overrightarrow{MB} = (x_A - x)(x_B - x) + y_A y_B = (x - (${mx}))^2 + (${minVal}) \\ge ${minVal}$. Dấu "=" xảy ra khi $x = ${mx}$. Vậy GTNN là $${minVal}$.`
+        );
+      }
+
+      // Archetype 4E (8 câu): Phân tích vectơ nâng cao với trọng tâm G và điểm chia tỉ lệ
+      const advRatios = [[1, 2], [2, 1], [1, 3], [3, 1], [1, 4], [2, 3], [3, 2], [4, 1]];
+      for (let k = 0; k < 8; k++) {
+        const [p, q] = advRatios[k];
+        const s = p + q;
+        // M trên BC sao cho q MB + p MC = 0 => AM = (q/s) AB + (p/s) AC
+        // G là trọng tâm => AG = (1/3) AB + (1/3) AC
+        // GM = AM - AG = (q/s - 1/3) AB + (p/s - 1/3) AC
+        // Tính hiệu hệ số x - y = (q - p)/s
+        const diffNum = q - p;
+        const diffStr = fmtFrac(diffNum, s);
+        const xNum = 3 * q - s, yNum = 3 * p - s, den = 3 * s;
+        add(4, 'Khái niệm & Phép toán',
+          `Cho tam giác $ABC$ có trọng tâm $G$. Điểm $M$ nằm trên cạnh $BC$ sao cho $${q}MB = ${p}MC$. Biết $\\overrightarrow{GM} = x\\overrightarrow{AB} + y\\overrightarrow{AC}$, giá trị của hiệu $x - y$ bằng:`,
+          `$${diffStr}$`,
+          [
+            { text: `$${fmtFrac(-diffNum, s)}$`, whyWrong: 'Bạn bị đảo ngược hai hệ số $x$ và $y$ rồi! Nhớ rằng $qMB = pMC$ thì $\\overrightarrow{AM} = \\dfrac{q}{p+q}\\overrightarrow{AB} + \\dfrac{p}{p+q}\\overrightarrow{AC}$.' },
+            { text: `$${fmtFrac(q + p, 3 * s)}$`, whyWrong: 'Khi lấy $\\overrightarrow{GM} = \\overrightarrow{AM} - \\overrightarrow{AG}$, hai hằng số $-\\dfrac{1}{3}$ sẽ tự triệt tiêu khi tính hiệu $x - y$.' },
+            { text: `$0$`, whyWrong: 'Hiệu $x - y$ chỉ bằng $0$ khi $M$ là trung điểm $BC$ (tức là $p = q$). Ở đây $p \\neq q$ bạn nhé.' }
+          ],
+          `Ta có $\\overrightarrow{AM} = ${fmtFrac(q, s)}\\overrightarrow{AB} + ${fmtFrac(p, s)}\\overrightarrow{AC}$ và $\\overrightarrow{AG} = \\dfrac{1}{3}\\overrightarrow{AB} + \\dfrac{1}{3}\\overrightarrow{AC}$. Suy ra $\\overrightarrow{GM} = \\overrightarrow{AM} - \\overrightarrow{AG} = ${fmtFrac(xNum, den)}\\overrightarrow{AB} + ${fmtFrac(yNum, den)}\\overrightarrow{AC}$. Vậy $x - y = ${fmtFrac(q, s)} - ${fmtFrac(p, s)} = ${diffStr}$.`
+        );
+      }
+
+      return Q;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'toan10_vecto_200_v1';
+    const QUESTIONS = generateAll200Questions();
+
+    const LEVEL_META = {
+      1: { label: 'Mức 1 · Dễ', badgeClass: 'bg-sageBg text-sage border border-sage/20' },
+      2: { label: 'Mức 2 · Trung bình', badgeClass: 'bg-slateSoft text-slateAccent border border-slateAccent/20' },
+      3: { label: 'Mức 3 · Khá', badgeClass: 'bg-honeyBg text-honey border border-honey/25' },
+      4: { label: 'Mức 4 · Khó', badgeClass: 'bg-terraBg text-terra border border-terra/25' }
+    };
+
+    const PRAISES = [
+      'Rất tốt! Bạn đã nắm chắc ý này rồi.',
+      'Chính xác! Cách tư duy của bạn rất mạch lạc.',
+      'Tuyệt vời! Bạn đã vượt qua câu này một cách gọn gàng.',
+      'Chuẩn xác! Cứ giữ vững phong độ này nhé.',
+      'Làm tốt lắm! Cùng xem lại lời giải để khắc sâu thêm nhé.'
+    ];
+
+    const GENTLE_PROMPTS = [
+      'Chưa chính xác rồi, cùng dừng lại một chút xem vì sao nhé:',
+      'Đừng vội nhé, phương án này có một điểm chưa ổn:',
+      'Gần đúng hướng rồi, nhưng đáp án này bị vướng ở chỗ:',
+      'Cùng kiểm tra lại một chút nhé, đáp án này chưa đúng vì:'
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            currentId: parsed.currentId || 1,
+            streak: parsed.streak || 0,
+            progress: parsed.progress || {} // { [id]: { solved: bool, triedWrong: number[], attempts: number, bookmarked: bool } }
+          };
+        }
+      } catch (e) {}
+      return { currentId: 1, streak: 0, progress: {} };
+    }
+
+    let state = loadState();
+    let activeWrongIdx = null; // Currently inspected wrong option for active question
+    let filters = { level: 'all', topic: 'all', status: 'all' };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getQState(id) {
+      if (!state.progress[id]) {
+        state.progress[id] = { solved: false, triedWrong: [], attempts: 0, bookmarked: false };
+      }
+      return state.progress[id];
+    }
+
+    // =========================================================================
+    // 5. DOM REFERENCES & RENDERING
+    // =========================================================================
+    const el = {
+      topProgressBar: document.getElementById('topProgressBar'),
+      topProgressText: document.getElementById('topProgressText'),
+      streakText: document.getElementById('streakText'),
+      questionGrid: document.getElementById('questionGrid'),
+      filterCountText: document.getElementById('filterCountText'),
+      qNumberBadge: document.getElementById('qNumberBadge'),
+      qLevelBadge: document.getElementById('qLevelBadge'),
+      qTopicBadge: document.getElementById('qTopicBadge'),
+      qAttemptsBadge: document.getElementById('qAttemptsBadge'),
+      bookmarkBtn: document.getElementById('bookmarkBtn'),
+      bookmarkIcon: document.getElementById('bookmarkIcon'),
+      bookmarkLabel: document.getElementById('bookmarkLabel'),
+      retryBtn: document.getElementById('retryBtn'),
+      questionPrompt: document.getElementById('questionPrompt'),
+      questionDiagram: document.getElementById('questionDiagram'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      feedbackArea: document.getElementById('feedbackArea'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      jumpInput: document.getElementById('jumpInput'),
+      jumpBtn: document.getElementById('jumpBtn'),
+      topicFilter: document.getElementById('topicFilter'),
+      statusFilter: document.getElementById('statusFilter'),
+      sidebar: document.getElementById('sidebar'),
+      sidebarBackdrop: document.getElementById('sidebarBackdrop'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      closeSidebarBtn: document.getElementById('closeSidebarBtn'),
+      resetAllBtn: document.getElementById('resetAllBtn'),
+      resetModal: document.getElementById('resetModal'),
+      cancelResetBtn: document.getElementById('cancelResetBtn'),
+      confirmResetBtn: document.getElementById('confirmResetBtn')
+    };
+
+    function renderMathIn(container) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function formatMarkdownBold(str) {
+      return str.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
+    }
+
+    function updateTopStats() {
+      let solvedCount = 0;
+      for (const q of QUESTIONS) {
+        if (state.progress[q.id]?.solved) solvedCount++;
+      }
+      const pct = Math.round((solvedCount / QUESTIONS.length) * 100);
+      el.topProgressBar.style.width = `${pct}%`;
+      el.topProgressText.textContent = `${solvedCount}/${QUESTIONS.length}`;
+      el.streakText.textContent = state.streak;
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (filters.level !== 'all' && String(q.level) !== filters.level) return false;
+        if (filters.topic !== 'all' && q.topic !== filters.topic) return false;
+        const qs = state.progress[q.id];
+        if (filters.status === 'solved' && !qs?.solved) return false;
+        if (filters.status === 'unsolved' && qs?.solved) return false;
+        if (filters.status === 'bookmarked' && !qs?.bookmarked) return false;
+        return true;
+      });
+    }
+
+    function renderSidebarGrid() {
+      const list = getFilteredQuestions();
+      el.filterCountText.textContent = `Hiển thị ${list.length} / ${QUESTIONS.length} câu`;
+      el.questionGrid.innerHTML = '';
+
+      const frag = document.createDocumentFragment();
+      for (const q of list) {
+        const qs = state.progress[q.id];
+        const isCurrent = q.id === state.currentId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+
+        let cls = 'relative h-9 rounded-xl text-xs font-semibold border transition flex items-center justify-center ';
+        if (isCurrent) {
+          cls += 'bg-slateAccent text-white border-slateAccent shadow-sm ring-2 ring-slateAccent/25';
+        } else if (qs?.solved) {
+          cls += 'bg-sageBg text-sage border-sage/30 hover:bg-sage/15';
+        } else if (qs?.triedWrong?.length) {
+          cls += 'bg-terraBg text-terra border-terra/30 hover:bg-terra/15';
+        } else {
+          cls += 'bg-paper text-inkSoft border-borderWarm hover:border-slateAccent/40 hover:text-ink';
+        }
+        btn.className = cls;
+
+        if (qs?.bookmarked) {
+          const dot = document.createElement('span');
+          dot.className = 'absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-honey';
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          selectQuestion(q.id);
+          closeMobileSidebar();
+        });
+        frag.appendChild(btn);
+      }
+      el.questionGrid.appendChild(frag);
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentId - 1];
+      const qs = getQState(q.id);
+
+      // Header badges
+      el.qNumberBadge.textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+      const lm = LEVEL_META[q.level];
+      el.qLevelBadge.textContent = lm.label;
+      el.qLevelBadge.className = `px-2.5 py-1 rounded-xl text-xs font-semibold ${lm.badgeClass}`;
+      el.qTopicBadge.textContent = q.topic;
+
+      if (qs.attempts > 0) {
+        el.qAttemptsBadge.textContent = `Đã thử: ${qs.attempts} lần`;
+        el.qAttemptsBadge.classList.remove('hidden');
+      } else {
+        el.qAttemptsBadge.classList.add('hidden');
+      }
+
+      // Bookmark button state
+      if (qs.bookmarked) {
+        el.bookmarkBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-honey/40 bg-honeyBg text-xs font-semibold text-honey transition';
+        el.bookmarkIcon.setAttribute('fill', 'currentColor');
+        el.bookmarkLabel.textContent = 'Đã đánh dấu';
+      } else {
+        el.bookmarkBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-borderWarm text-xs font-medium text-inkSoft hover:bg-honeyBg hover:text-honey hover:border-honey/30 transition';
+        el.bookmarkIcon.setAttribute('fill', 'none');
+        el.bookmarkLabel.textContent = 'Đánh dấu';
+      }
+
+      // Prompt & optional diagram
+      el.questionPrompt.innerHTML = formatMarkdownBold(q.prompt);
+      if (q.diagram) {
+        el.questionDiagram.innerHTML = renderDiagramSVG(q.diagram);
+        el.questionDiagram.classList.remove('hidden');
+        el.questionDiagram.classList.add('flex');
+      } else {
+        el.questionDiagram.innerHTML = '';
+        el.questionDiagram.classList.add('hidden');
+        el.questionDiagram.classList.remove('flex');
+      }
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      el.optionsContainer.innerHTML = '';
+      q.options.forEach((optText, idx) => {
+        const isCorrectAndSolved = qs.solved && idx === q.correctIndex;
+        const isTriedWrong = qs.triedWrong.includes(idx);
+        const isActiveWrong = !qs.solved && activeWrongIdx === idx;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cls = 'group w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5 ';
+        let badgeCls = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 transition ';
+
+        if (isCorrectAndSolved) {
+          cls += 'bg-sageBg border-sage/50 text-ink shadow-sm';
+          badgeCls += 'bg-sage text-white';
+        } else if (isTriedWrong) {
+          cls += isActiveWrong
+            ? 'bg-terraBg border-terra/60 text-ink ring-2 ring-terra/15'
+            : 'bg-terraBg/70 border-terra/30 text-inkSoft hover:border-terra/50';
+          badgeCls += 'bg-terra/15 text-terra';
+        } else if (qs.solved) {
+          cls += 'bg-paper/60 border-borderWarm text-inkSoft opacity-75';
+          badgeCls += 'bg-borderWarm/70 text-inkSoft';
+        } else {
+          cls += 'bg-card border-borderWarm text-ink hover:border-slateAccent hover:bg-slateSoft/40 active:scale-[0.99]';
+          badgeCls += 'bg-paper border border-borderWarm text-inkSoft group-hover:bg-slateAccent group-hover:text-white group-hover:border-slateAccent';
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${letters[idx]}</span>
+          <span class="flex-1 text-sm sm:text-base leading-relaxed pt-0.5">${optText}</span>
+          ${isCorrectAndSolved ? '<span class="text-sage font-bold text-base shrink-0">✓</span>' : ''}
+          ${isTriedWrong && !qs.solved ? '<span class="text-terra/80 text-xs font-medium shrink-0 self-center">Đã thử</span>' : ''}
+        `;
+
+        btn.addEventListener('click', () => handleOptionClick(idx));
+        el.optionsContainer.appendChild(btn);
+      });
+
+      // Feedback area
+      renderFeedback(q, qs);
+
+      // Prev / Next buttons
+      el.prevBtn.disabled = state.currentId <= 1;
+      el.nextBtn.disabled = state.currentId >= QUESTIONS.length;
+
+      // Render KaTeX
+      renderMathIn(el.questionPrompt);
+      renderMathIn(el.optionsContainer);
+      renderMathIn(el.feedbackArea);
+    }
+
+    function renderFeedback(q, qs) {
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // CASE 1: Student has selected the CORRECT option -> Unlock full solution
+      if (qs.solved) {
+        const praise = PRAISES[q.id % PRAISES.length];
+        el.feedbackArea.className = 'mt-6 rounded-2xl border border-sage/35 bg-sageBg p-5 fade-in';
+        el.feedbackArea.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-sage text-white flex items-center justify-center font-bold shrink-0">✓</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-sage">${praise}</p>
+              <p class="text-xs text-inkSoft mt-0.5">Đáp án đúng là <strong>${letters[q.correctIndex]}</strong>.</p>
+              <div class="mt-3 pt-3 border-t border-sage/20">
+                <p class="text-xs font-bold uppercase tracking-wide text-sage mb-1.5">Lời giải chi tiết</p>
+                <div class="text-sm text-ink leading-relaxed">${formatMarkdownBold(q.solution)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // CASE 2: Student clicked a WRONG option -> Show ONLY specific error analysis, NEVER reveal answer/solution
+      if (activeWrongIdx !== null && qs.triedWrong.includes(activeWrongIdx)) {
+        const gentle = GENTLE_PROMPTS[(q.id + activeWrongIdx) % GENTLE_PROMPTS.length];
+        el.feedbackArea.className = 'mt-6 rounded-2xl border border-terra/30 bg-terraBg p-5 fade-in';
+        el.feedbackArea.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-terra/15 text-terra flex items-center justify-center font-bold shrink-0">!</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-terra">Phương án ${letters[activeWrongIdx]} chưa đúng</p>
+              <p class="text-xs text-inkSoft mt-0.5">${gentle}</p>
+              <div class="mt-2.5 text-sm text-ink leading-relaxed">${formatMarkdownBold(q.whyWrong[activeWrongIdx])}</div>
+              <p class="mt-3 text-xs text-terra/90 font-medium">Bạn hãy bình tĩnh suy nghĩ thêm và chọn lại trong các phương án còn lại nhé!</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // CASE 3: No feedback yet
+      el.feedbackArea.className = 'mt-6 hidden';
+      el.feedbackArea.innerHTML = '';
+    }
+
+    // =========================================================================
+    // 6. INTERACTION HANDLERS
+    // =========================================================================
+    function handleOptionClick(idx) {
+      const q = QUESTIONS[state.currentId - 1];
+      const qs = getQState(q.id);
+
+      // If already solved, clicking options does nothing (keeps solution visible)
+      if (qs.solved) return;
+
+      if (idx === q.correctIndex) {
+        qs.solved = true;
+        qs.attempts += 1;
+        activeWrongIdx = null;
+        state.streak += 1;
+        saveState();
+        updateTopStats();
+        renderSidebarGrid();
+        renderCurrentQuestion();
+      } else {
+        // Wrong option: record if first time trying this option, reset streak
+        if (!qs.triedWrong.includes(idx)) {
+          qs.triedWrong.push(idx);
+          qs.attempts += 1;
+          state.streak = 0;
+          saveState();
+          updateTopStats();
+          renderSidebarGrid();
+        }
+        activeWrongIdx = idx;
+        renderCurrentQuestion();
+      }
+    }
+
+    function selectQuestion(newId) {
+      const clamped = Math.max(1, Math.min(QUESTIONS.length, newId));
+      state.currentId = clamped;
+      const qs = getQState(clamped);
+      // If previously tried wrong options on this unsolved question, show the latest tried wrong explanation
+      activeWrongIdx = (!qs.solved && qs.triedWrong.length > 0)
+        ? qs.triedWrong[qs.triedWrong.length - 1]
+        : null;
+      saveState();
+      renderSidebarGrid();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile drawer helpers
+    function openMobileSidebar() {
+      el.sidebar.classList.remove('-translate-x-full');
+      el.sidebarBackdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      el.sidebar.classList.add('-translate-x-full');
+      el.sidebarBackdrop.classList.add('hidden');
+    }
+
+    el.mobileMenuBtn.addEventListener('click', openMobileSidebar);
+    el.closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+    el.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    // Navigation buttons
+    el.prevBtn.addEventListener('click', () => selectQuestion(state.currentId - 1));
+    el.nextBtn.addEventListener('click', () => selectQuestion(state.currentId + 1));
+
+    // Bookmark toggle
+    el.bookmarkBtn.addEventListener('click', () => {
+      const qs = getQState(state.currentId);
+      qs.bookmarked = !qs.bookmarked;
+      saveState();
+      renderSidebarGrid();
+      renderCurrentQuestion();
+    });
+
+    // Retry current question
+    el.retryBtn.addEventListener('click', () => {
+      const qs = getQState(state.currentId);
+      qs.solved = false;
+      qs.triedWrong = [];
+      qs.attempts = 0;
+      activeWrongIdx = null;
+      saveState();
+      updateTopStats();
+      renderSidebarGrid();
+      renderCurrentQuestion();
+    });
+
+    // Jump to question
+    function handleJump() {
+      const val = parseInt(el.jumpInput.value, 10);
+      if (!isNaN(val) && val >= 1 && val <= QUESTIONS.length) {
+        selectQuestion(val);
+        el.jumpInput.value = '';
+        closeMobileSidebar();
+      }
+    }
+    el.jumpBtn.addEventListener('click', handleJump);
+    el.jumpInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleJump();
+    });
+
+    // Filters
+    document.querySelectorAll('.level-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.level = btn.dataset.level;
+        document.querySelectorAll('.level-filter-btn').forEach(b => {
+          const active = b.dataset.level === filters.level;
+          b.className = active
+            ? 'level-filter-btn px-1.5 py-1.5 text-[11px] font-semibold rounded-lg border transition bg-slateAccent text-white border-slateAccent'
+            : 'level-filter-btn px-1.5 py-1.5 text-[11px] font-medium rounded-lg border border-borderWarm bg-card text-inkSoft hover:text-ink transition';
+        });
+        renderSidebarGrid();
+      });
+    });
+
+    el.topicFilter.addEventListener('change', () => {
+      filters.topic = el.topicFilter.value;
+      renderSidebarGrid();
+    });
+
+    el.statusFilter.addEventListener('change', () => {
+      filters.status = el.statusFilter.value;
+      renderSidebarGrid();
+    });
+
+    // Reset modal
+    el.resetAllBtn.addEventListener('click', () => {
+      el.resetModal.classList.remove('hidden');
+      el.resetModal.classList.add('flex');
+    });
+    el.cancelResetBtn.addEventListener('click', () => {
+      el.resetModal.classList.add('hidden');
+      el.resetModal.classList.remove('flex');
+    });
+    el.confirmResetBtn.addEventListener('click', () => {
+      state = { currentId: 1, streak: 0, progress: {} };
+      activeWrongIdx = null;
+      saveState();
+      el.resetModal.classList.add('hidden');
+      el.resetModal.classList.remove('flex');
+      updateTopStats();
+      renderSidebarGrid();
+      renderCurrentQuestion();
+    });
+
+    // Keyboard shortcuts (A/B/C/D or 1/2/3/4, Left/Right arrows)
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      const key = e.key.toLowerCase();
+      if (key === 'a' || key === '1') handleOptionClick(0);
+      else if (key === 'b' || key === '2') handleOptionClick(1);
+      else if (key === 'c' || key === '3') handleOptionClick(2);
+      else if (key === 'd' || key === '4') handleOptionClick(3);
+      else if (e.key === 'ArrowLeft' && state.currentId > 1) selectQuestion(state.currentId - 1);
+      else if (e.key === 'ArrowRight' && state.currentId < QUESTIONS.length) selectQuestion(state.currentId + 1);
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    function init() {
+      updateTopStats();
+      renderSidebarGrid();
+      renderCurrentQuestion();
+      // Re-render KaTeX once deferred scripts finish loading
+      window.addEventListener('load', () => {
+        renderMathIn(document.body);
+      });
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
